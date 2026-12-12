@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sync diag</title>
+<style>body{font:13px monospace;margin:8px}pre{white-space:pre-wrap}</style></head><body>
+<div id="h"></div><pre id="o"></pre>
+<script>
+const DB='https://lorekeep-sync-ecf48-default-rtdb.europe-west1.firebasedatabase.app';
+const P=new URLSearchParams(location.search); const box=P.get('box')||'SD1VFmesF1ynSPMSVXivGz2X8rwitps6';
+const o=document.getElementById('o'); const t=()=>new Date().toISOString().slice(11,23);
+const log=(s)=>{o.textContent=t()+' '+s+'\n'+o.textContent;};
+function open(name,q){
+  const u=DB+'/box/'+box+'/out.json'+(q?'?'+q:''); const es=new EventSource(u); let ka=0;
+  es.onopen=()=>log(name+' open'); es.onerror=()=>log(name+' error rs='+es.readyState);
+  const sh=(ev)=>(e)=>{let j=null;try{j=JSON.parse(e.data)}catch(x){} const keys=j&&j.data&&typeof j.data==='object'?Object.keys(j.data).join(','):String(j&&j.data).slice(0,20); log(name+' '+ev+' path='+(j&&j.path)+' keys='+keys+' bytes='+e.data.length);};
+  es.addEventListener('put',sh('put')); es.addEventListener('patch',sh('patch'));
+  es.addEventListener('keep-alive',()=>{ka++;document.getElementById('h').textContent=name+' keep-alives '+ka;});
+  es.addEventListener('cancel',()=>log(name+' cancel')); es.addEventListener('auth_revoked',()=>log(name+' auth_revoked'));
+}
+fetch(DB+'/box/'+box+'/out.json?shallow=true').then(r=>r.json()).then(j=>{
+  const last=Object.keys(j||{}).sort().pop()||''; log('last key '+last);
+  open('Q', 'orderBy='+encodeURIComponent('"$key"')+'&startAt='+encodeURIComponent('"'+last+'0"'));
+  open('ALL', '');
+});
+</script></body></html>
