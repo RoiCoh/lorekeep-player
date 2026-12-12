@@ -1,5 +1,5 @@
-<!doctype html><html data-lk-site="1"><head><script>/* DIAG (test copy only) */(function(){var D=window.__D={q:0,go:0,done:0,last:'',ev:[]};var E=window.EventSource;window.EventSource=function(u,o){var es=new E(u,o);var nm=/\/(out|pins)\.json/.exec(u);nm=nm?nm[1]:'?';var add=function(t){D.ev.unshift(new Date().toTimeString().slice(0,8)+' '+nm+' '+t);D.ev.length=Math.min(D.ev.length,6);};add('new');es.addEventListener('open',function(){add('open')});es.addEventListener('error',function(){add('error rs='+es.readyState)});es.addEventListener('put',function(e){var j={};try{j=JSON.parse(e.data)}catch(x){}add('put '+String(j.path).slice(9,16)+' '+e.data.length+'b')});es.addEventListener('keep-alive',function(){D.ka=(D.ka||0)+1});var c=es.close.bind(es);es.close=function(){add('close');c()};return es;};window.EventSource.prototype=E.prototype;
-setInterval(function(){var b=document.getElementById('lkdiag');if(!b){b=document.createElement('pre');b.id='lkdiag';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:4px;font:10px/1.25 monospace;background:rgba(0,0,0,.8);color:#0f0;white-space:pre-wrap;pointer-events:none';document.body&&document.body.appendChild(b);}var st='';try{st=JSON.stringify((window.LKSyncLive&&LKSyncLive.state()||[]).map(function(x){return x.key.slice(0,6)+(x.up?' UP':' down')+(x.on?' on':' off')+' t'+x.tries+' '+Math.round((Date.now()-x.at)/1000)+'s'}))+' log '+(window.LKSyncLive?LKSyncLive.log().slice(-4).join(' '):'')}catch(e){st='err '+e}var bx='';try{bx=(window.__boxes?__boxes():[]).map(function(b){return String(b.last).slice(9,13)+(b.retry?' RETRY':'')}).join(',')}catch(e){}b.textContent=new Date().toTimeString().slice(0,8)+' busy='+(window.__SP?__SP.busy:'?')+' ka='+(D.ka||0)+' q/go/done='+D.q+'/'+D.go+'/'+D.done+' last='+bx+' vis='+document.visibilityState+'\nP: '+(window.__P||'')+' | T: '+(window.__T||'')+'\n'+D.last+'\n'+st+'\n'+D.ev.join('\n');},1000);})();</script><script>/* live sync test copy: its own storage, never the real player app's */(function(){var o=IDBFactory.prototype.open;IDBFactory.prototype.open=function(n,v){return o.call(this,'synclive-'+n,v);};var S=Storage.prototype,g=S.getItem,st=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,'synclive-'+k);};S.setItem=function(k,v){return st.call(this,'synclive-'+k,v);};S.removeItem=function(k){return r.call(this,'synclive-'+k);};try{BroadcastChannel=(function(B){return function(n){return new B('synclive-'+n);};})(BroadcastChannel);}catch(e){}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Lorekeep"><meta name="mobile-web-app-capable" content="yes"></head><body>
+<!doctype html><html data-lk-site="1"><head><script>/* live sync test copy: its own storage, never the real player app's */(function(){var o=IDBFactory.prototype.open;IDBFactory.prototype.open=function(n,v){return o.call(this,'synclive-'+n,v);};var S=Storage.prototype,g=S.getItem,st=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,'synclive-'+k);};S.setItem=function(k,v){return st.call(this,'synclive-'+k,v);};S.removeItem=function(k){return r.call(this,'synclive-'+k);};try{BroadcastChannel=(function(B){return function(n){return new B('synclive-'+n);};})(BroadcastChannel);}catch(e){}})();</script><script>/* DIAG (test copy only; add ?diag=1 to the address) */(function(){if(!/[?&]diag=1/.test(location.search))return;var D=window.__D={q:0,go:0,done:0,last:'',ev:[]};var E=window.EventSource;window.EventSource=function(u,o){var es=new E(u,o);var nm=/\/(out|pins)\.json/.exec(u);nm=nm?nm[1]:'?';var add=function(t){D.ev.unshift(new Date().toTimeString().slice(0,8)+' '+nm+' '+t);D.ev.length=Math.min(D.ev.length,6);};add('new');es.addEventListener('open',function(){add('open')});es.addEventListener('error',function(){add('error rs='+es.readyState)});es.addEventListener('put',function(e){var j={};try{j=JSON.parse(e.data)}catch(x){}add('put '+String(j.path).slice(9,16)+' '+e.data.length+'b')});es.addEventListener('keep-alive',function(){D.ka=(D.ka||0)+1});var c=es.close.bind(es);es.close=function(){add('close');c()};return es;};window.EventSource.prototype=E.prototype;
+setInterval(function(){var b=document.getElementById('lkdiag');if(!b){b=document.createElement('pre');b.id='lkdiag';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:4px;font:10px/1.25 monospace;background:rgba(0,0,0,.8);color:#0f0;white-space:pre-wrap;pointer-events:none';document.body&&document.body.appendChild(b);}var st='';try{st=JSON.stringify((window.LKSyncLive&&LKSyncLive.state()||[]).map(function(x){return x.key.slice(0,6)+(x.up?' UP':' down')+(x.on?' on':' off')+' t'+x.tries+' '+Math.round((Date.now()-x.at)/1000)+'s'}))+' log '+(window.LKSyncLive?LKSyncLive.log().slice(-4).join(' '):'')}catch(e){st='err '+e}var bx='';try{bx=(window.__boxes?__boxes():[]).map(function(b){return String(b.last).slice(9,13)+(b.retry?' RETRY':'')}).join(',')}catch(e){}b.textContent=new Date().toTimeString().slice(0,8)+' busy='+(window.__SP?__SP.busy:'?')+' ka='+(D.ka||0)+' q/go/done='+D.q+'/'+D.go+'/'+D.done+' last='+bx+' vis='+document.visibilityState+'\nP: '+(window.__P||'')+' | T: '+(window.__T||'')+'\n'+D.last+'\n'+st+'\n'+D.ev.join('\n');},1000);})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Lorekeep"><meta name="mobile-web-app-capable" content="yes"></head><body>
 <title>Lorekeep Player</title>
 <link id="app-fonts" rel="stylesheet" href="fonts/app.css">
 <style id="app-css">/* Layout: one-screen tracker — command rail | library | initiative order | combatant detail & statblock. Stacks to one column on phones. */
@@ -18513,6 +18513,7 @@ function syncMockParty(op, p, val, node, me) {
 /* Firebase's Realtime Database over its REST address (no library; one fetch per call). The DM's sign-in token comes from `syncAuth.token`
    (set when the DM signs in with Google; not built yet: src/s19/HANDOFF.md §2); a player needs none. */
 const syncAuth = { token: null, uid: null };
+const SYNC_CALL_MS = 20000;
 function syncRtdb(cfg) {
   const base = String(cfg.url || '').replace(/\/+$/, '');
   const addr = async (path, q) => {
@@ -18520,9 +18521,13 @@ function syncRtdb(cfg) {
     const s = Object.keys(qs).map((k) => `${encodeURIComponent(k)}=${encodeURIComponent(qs[k])}`).join('&');
     return `${base}/${path.map(encodeURIComponent).join('/')}.json${s ? '?' + s : ''}`;
   };
+  /* live test 2026-12-12 (public WiFi): a call that never answers held the phone's reads for minutes; one now gives up after SYNC_CALL_MS */
   const call = async (method, path, body, q) => {
-    const r = await fetch(await addr(path, q), { method, headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
-    if (!r.ok) throw new Error(`sync: ${r.status}`); return r.json();
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null; const t = ctl ? setTimeout(() => ctl.abort(), SYNC_CALL_MS) : 0;
+    try {
+      const r = await fetch(await addr(path, q), { method, signal: ctl ? ctl.signal : undefined, headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+      if (!r.ok) throw new Error(`sync: ${r.status}`); return await r.json();
+    } finally { if (t) clearTimeout(t); }
   };
   return {
     kind: 'rtdb',
@@ -18638,7 +18643,15 @@ window.LKSync = { svc: syncSvc, on: syncOn, box: LKSyncBox, boxId: syncBoxId, au
    A joined mailbox is a record { kind: 'sbox', id: 'sbox<box>', box, last, at } in the player's own store. Each new message goes through
    cpUpdIn as a file or pasted update would (the campaign, HF-05's question, the inbox line). Not in the DM's frame (PL_DM). */
 SYNC_ROLE.player = true;
-const SYNC_PL = { busy: false, at: 0 };
+const SYNC_PL = { busy: null, busyAt: 0, at: 0 };
+/* live test 2026-12-12: one hand-in that never finished (the phone's storage held by another tab) kept every later message waiting until a
+   reload. A hand-in still running after SYNC_STUCK_MS no longer holds the others; whichever ends last never moves a mailbox backwards */
+const SYNC_STUCK_MS = 15000;
+const syncPlFree = () => !SYNC_PL.busy || Date.now() - SYNC_PL.busyAt > SYNC_STUCK_MS;
+const syncPlHold = () => { const tok = {}; SYNC_PL.busy = tok; SYNC_PL.busyAt = Date.now(); return tok; };
+const syncPlLet = (tok) => { if (SYNC_PL.busy === tok) SYNC_PL.busy = null; };
+/* the mailbox's place is in the store's memory at once; its write on the device is waited for a few seconds at most (held storage) */
+const syncSoon = (p) => Promise.race([Promise.resolve(p).catch(() => false), new Promise((r) => setTimeout(() => r(false), 4000))]);
 const SYNC_TRIES = 5;   // R1 (139): how many pulls try an update that fails to save or apply before it is passed over
 const syncBoxes = () => (PL.store ? PL.store.list('sbox') : []);
 async function syncJoin(box, db) {
@@ -18659,34 +18672,28 @@ async function syncFromHash() {
   return ok;
 }
 async function syncPull(force, loud) {   // loud (R2, 139): the player asked (Check now, a join link just used): an update opens itself
-  if (!syncSvc() || PL_DM || !PL.store || SYNC_PL.busy) return 0;
+  if (!syncSvc() || PL_DM || !PL.store || !syncPlFree()) return 0;
   if (!force && Date.now() - SYNC_PL.at < 25000) return 0;   // pmaps: a map moved during play reaches the phone within ~30 s
-  SYNC_PL.busy = true; SYNC_PL.at = Date.now(); let n = 0;
+  const tok = syncPlHold(); SYNC_PL.at = Date.now(); let n = 0;
   try {
     for (const b of syncBoxes()) {
       if (!loud && !b.retry && typeof syncLiveUp === 'function' && syncLiveUp('out:' + b.box)) continue;   // live sync: its stream brings them
       const svc = syncSvcFor(b); if (!svc) continue;
-      window.__P = 'fetch ' + new Date().toTimeString().slice(0, 8);
-      let list = []; try { list = await LKSyncBox.since(svc, b.box, 'out', b.last || ''); } catch (e) { window.__P += ' ERR'; console.warn('sync: fetch', e); continue; }
-      window.__P = 'got ' + list.length + ' ' + new Date().toTimeString().slice(0, 8);
+      let list = []; try { list = await LKSyncBox.since(svc, b.box, 'out', b.last || ''); } catch (e) { console.warn('sync: fetch', e); continue; }
       n += (await syncOutTake(b, list, loud)).n;
     }
-  } finally { SYNC_PL.busy = false; window.__P = (window.__P || '') + ' END ' + new Date().toTimeString().slice(0, 8); }
+  } finally { syncPlLet(tok); }
   return n;
 }
 /* live sync: a stream's messages take their turn behind a read (SYNC_PL.busy), one hand-in at a time */
 SYNC_PL.q = Promise.resolve();
-window.__SP = SYNC_PL; window.__boxes = () => syncBoxes(); window.__D = window.__D || { q: 0, go: 0, done: 0, last: '' };
 function syncOutLive(box, list) {
-  window.__D.q++; window.__D.last = 'queued ' + list.map((m) => m.k + ':' + m.key.slice(9, 13)).join(',');
   const p = SYNC_PL.q.then(async () => {
-    while (SYNC_PL.busy) await new Promise((r) => setTimeout(r, 40));
-    window.__D.go++;
+    while (!syncPlFree()) await new Promise((r) => setTimeout(r, 40));
     const b = PL.store && PL.store.get('sbox' + box); if (!b) return 0;
     if (b.retry) { setTimeout(() => syncPull(true).catch(() => {}), 1500); return 0; }   // one waits to be tried again: a read takes it, in order
-    SYNC_PL.busy = true; let r = { n: 0 };
-    try { r = await syncOutTake(b, list.filter((m) => !b.last || m.key > b.last), false); } finally { SYNC_PL.busy = false; }
-    window.__D.done++; window.__D.last = 'took n=' + r.n + (r.stop ? ' STOP' : '');
+    const tok = syncPlHold(); let r = { n: 0 };
+    try { r = await syncOutTake(b, list.filter((m) => !b.last || m.key > b.last), false); } finally { syncPlLet(tok); }
     if (r.stop) setTimeout(() => syncPull(true).catch(() => {}), 3000);   // R1: tried again soon (the stream won't bring it again)
     return r.n;
   });
@@ -18699,7 +18706,7 @@ async function syncOutTake(b, list, loud) {
     /* ChatGPT review R1 (139): the mailbox moves past a message only once its update is kept (or it can't be read: never retried).
        An update that failed to save or to apply stays first in line and is tried again at the next pull; after SYNC_TRIES tries it is
        passed over with a toast, so one bad message never blocks the mailbox. Kept quietly: the player's screen stays (R2) */
-    let ok = true; window.__T = 'take ' + m.k + ':' + String(m.key).slice(9, 13) + ' ' + new Date().toTimeString().slice(0, 8);
+    let ok = true;
     if (m.k === 'upd' && typeof m.d === 'string') {
       let raw = null; try { raw = await lkDecode(m.d); } catch (e) { console.warn('sync: unreadable', e); }
       if (raw && raw.lorekeep === 'update') {
@@ -18714,7 +18721,8 @@ async function syncOutTake(b, list, loud) {
       if (t < SYNC_TRIES) { b.retry = { key: m.key, n: t }; await PL.store.put(b); return { n, stop: true }; }   // the rest wait behind it, in order
       console.warn('sync: passed over after', t, 'tries', m.key); plToast({ label: S$('csSaveFailed'), bad: true });
     }
-    window.__T += ' ok=' + ok + ' store'; delete b.retry; b.last = m.key; b.at = Date.now(); await PL.store.put(b); window.__T += 'd';
+    const now = PL.store.get(b.id); const ahead = now && now.last && now.last > m.key ? now.last : '';   // a hand-in that outlived SYNC_STUCK_MS
+    delete b.retry; b.last = ahead || m.key; b.at = Date.now(); await syncSoon(PL.store.put(b));
   }
   return { n };
 }
@@ -20194,7 +20202,9 @@ const btChar = (cid) => (PL.c && btCampOf(PL.c) === cid ? PL.c : null);
 async function btTake(f) {
   if (!f || !f.cid) return true; const id = btRecId(f.cid); const old = PL.store.get(id);
   if (old && old.f && old.f.fid === f.fid && (old.f.at || 0) > (f.at || 0)) return true;   // an older copy, late
-  await PL.store.put({ id, kind: 'btfight', cid: f.cid, got: Date.now(), f });
+  /* live test 2026-12-12: the map follows at once; the copy kept on the device is written behind it (a storage held by another tab once
+     kept every move waiting). The store has the new record in memory the moment put is called */
+  PL.store.put({ id, kind: 'btfight', cid: f.cid, got: Date.now(), f }).catch(() => {});
   const c = btChar(f.cid); if (c) { btSyncTurn(c, f, old && old.f); BT.stepFor = f.fid + ':' + c.id; }
   if (f.on) BT.pend = BT.pend.filter((p) => !f.acks.includes(p.id) && Date.now() - p.at < 30000);
   for (const k of Object.keys(BT.moved)) { const p = BT.moved[k]; if (f.acks.includes(p.act) || Date.now() - p.at > 20000) delete BT.moved[k]; }
