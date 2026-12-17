@@ -1,7 +1,7 @@
 {
  "version": 144,
- "page": "f5a1388aff3e",
- "cache": "lk-player-144-f5a1388aff3e",
+ "page": "d90e924d16f8",
+ "cache": "lk-player-144-d90e924d16f8",
  "files": {
   ".nojekyll": 0,
   "fonts/011db9a20a4d44ba.woff2": 6692,
@@ -42,7 +42,7 @@
   "icon-180.png": 7776,
   "icon-192.png": 7987,
   "icon-512.png": 12183,
-  "index.html": 5001198,
+  "index.html": 5013482,
   "manifest.webmanifest": 410,
   "sw.js": 3975
  }
