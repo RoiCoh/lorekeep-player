@@ -20691,7 +20691,7 @@ function btActClean(a) {
   if (a.a === 'areax') o.tp = { id: btId(a.tp && a.tp.id) };
   if (a.a === 'aream') { const t = a.tp || {}; o.tp = { id: btId(t.id), x: btNum(t.x, -1, 2, 0.5), y: btNum(t.y, -1, 2, 0.5), a: btNum(t.a, -360, 360, 0) }; if (!o.tp.id) return null; }
   if (a.a === 'conc') o.name = btStr(a.name, 60);
-  if (a.a === 'hp') { o.cur = btNum(a.cur, 0, 9999, 0); o.temp = btNum(a.temp, 0, 999, 0); o.max = btNum(a.max, 1, 9999, 1); o.abs = !!a.abs; o.hd = btNum(a.hd, -9999, 9999, 0); o.ht = btNum(a.ht, -999, 999, 0); }   // c9 (the HP rule): the sheet's HP, at the fight's start (abs) or as a change (hd, ht)
+  if (a.a === 'hp') { o.cur = btNum(a.cur, 0, 9999, 0); o.temp = btNum(a.temp, 0, 999, 0); o.max = btNum(a.max, 1, 9999, 1); o.abs = !!a.abs; o.hd = btNum(a.hd, -9999, 9999, 0); o.ht = btNum(a.ht, -999, 999, 0); if (o.abs) o.hs = (Array.isArray(a.hs) ? a.hs : []).slice(-40).map(btId).filter(Boolean); }   // c11 (D7-13): hs = the DM's damage the sheet already had   // c9 (the HP rule): the sheet's HP, at the fight's start (abs) or as a change (hd, ht)
   return o.fid && o.id ? o : null;
 }
 /* what the phone takes from the DM's app */
@@ -22764,7 +22764,7 @@ SYNC_OUT_KINDS.here = async (m, b) => {
   if (typeof m.d !== 'string' || b.gone) return true; let h = null; try { h = btHereClean(await lkDecode(m.d)); } catch (e) { return true; } if (!h) return true;
   const was = BT.here[b.box]; const kept = PL.store.get('bthn' + b.box); const last = (was && was.hn) || (kept && kept.hn) || null;
   if (last && h.hn && !btRvGt(h.hn, last)) return true;   // read again, or an older one (c10: one read before a reload too): not news
-  BT.here[b.box] = Object.assign(h, { at: Date.now() }); btC9n('here'); if (h.hn) PL.store.put({ id: 'bthn' + b.box, kind: 'bthn', hn: h.hn }).catch(() => {});
+  BT.here[b.box] = Object.assign(h, { at: Date.now() }); btC9n('here'); if (h.hn) PL.store.put({ id: 'bthn' + b.box, kind: 'bthn', hn: h.hn, heard: Date.now() }).catch(() => {});   // c11 (D7-12): when, kept for the reads after a reload (never for the hold)
   if (btBehind(h)) setTimeout(() => { btFetch(b.box, h.fk).catch(() => {}); }, 0);   // after this hand-in (it holds the line)
   setTimeout(btAwayCheck, 0); return true;
 };
@@ -22811,10 +22811,18 @@ setInterval(() => {
     const want = new Set(); let F = null; try { F = btF(); } catch (e) { F = null; }
     if (F && F.on && F.hb && !btPracticing() && btQuiet(F) > BT_HERE_LATE) { const b = syncBoxFor(F.cid); if (b) want.add(b.box); }
     for (const [box, h] of Object.entries(BT.here)) { const q = Date.now() - h.at; if (q > BT_HERE_LATE && q < BT_HERE_AFTER) want.add(box); }   // c10 (ChatGPT's c9 review, D7-12): after End too (the next encounter's message may be missed the same way)
+    for (const box of btHeardBoxes()) want.add(box);   // c11 (ChatGPT's c10 review, D7-12): a mailbox heard before this page loaded (a reload between encounters) is read too
     for (const box of want) { btRead(box).catch(() => {}); btRelisten(box); }
   }
   btAwayCheck();
 }, 2000);
+/* c11 (ChatGPT's c10 review, D7-12): the mailboxes whose DM was heard before this page loaded (kept with its last "DM here", kind bthn) and not
+   since: read while that is under 30 minutes old. Only reads: the hold counts the DM heard on this page alone (btQuiet), never a kept time */
+function btHeardBoxes() {
+  const out = []; if (!PL.store || !PL.store.list) return out; let L = []; try { L = PL.store.list('bthn') || []; } catch (e) { return out; }
+  for (const r of L) { const box = String(r.id || '').slice(4); if (!box || BT.here[box] || !r.heard) continue; const q = Date.now() - r.heard; if (q > BT_HERE_LATE && q < BT_HERE_AFTER) out.push(box); }
+  return out;
+}
 /* held while the DM is away: move, Undo, End turn, attacks and spells, their damage, areas, a companion's attack */
 const BT_HELD = ['move', 'undo', 'end', 'roll', 'area', 'areax', 'aream'];
 {
@@ -22850,11 +22858,12 @@ function btHpWatch() {
   const now = btHpNow(c); if (!now.max) return; const K = btHpK(F, c);
   if (K && K.cur === now.cur && K.temp === now.temp && K.max === now.max) return;
   if (Date.now() - BT.c9.hpAt < 1500) return; BT.c9.hpAt = Date.now();
-  const msg = K ? { a: 'hp', cur: now.cur, temp: now.temp, max: now.max, hd: now.cur - K.cur, ht: now.temp - K.temp } : { a: 'hp', abs: 1, cur: now.cur, temp: now.temp, max: now.max };
+  const msg = K ? { a: 'hp', cur: now.cur, temp: now.temp, max: now.max, hd: now.cur - K.cur, ht: now.temp - K.temp } : { a: 'hp', abs: 1, cur: now.cur, temp: now.temp, max: now.max, hs: ((c.fight && c.fight.hs) || []).slice(-30) };   // c11 (D7-13): the fight's start says which of the DM's damage the sheet already has (hs)
   BT.c9.hpBusy = true;
+  btHpKeep(F, c, msg.abs ? { cur: now.cur, temp: now.temp, max: now.max } : { cur: K.cur + msg.hd, temp: K.temp + msg.ht, max: now.max });   // c11: kept before it goes: the DM's damage taken while it goes moves it (btHurtTake), never counted twice
   btSend(msg, true).then((id) => {
-    if (!id) return; BT.pend = BT.pend.filter((p) => p.id !== id); BT.c9.hpPend.push({ id, at: Date.now() }); btC9n(msg.abs ? 'hpAbs' : 'hp');
-    const K2 = btHpK(F, c); btHpKeep(F, c, msg.abs || !K2 ? { cur: now.cur, temp: now.temp, max: now.max } : { cur: K2.cur + msg.hd, temp: K2.temp + msg.ht, max: now.max });
+    if (!id) { const K2 = btHpK(F, c); btHpKeep(F, c, msg.abs || !K2 ? null : { cur: K2.cur - msg.hd, temp: K2.temp - msg.ht, max: K2.max }); return; }   // not sent: as before
+    BT.pend = BT.pend.filter((p) => p.id !== id); BT.c9.hpPend.push({ id, at: Date.now() }); btC9n(msg.abs ? 'hpAbs' : 'hp');
   }).catch(() => {}).finally(() => { BT.c9.hpBusy = false; });
 }
 setInterval(() => { try { btHpWatch(); } catch (e) { /* the sheet is drawing */ } }, 1500);
