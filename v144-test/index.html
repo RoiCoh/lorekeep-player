@@ -20699,6 +20699,8 @@ function btFightClean(f) {
   if (!f || f.lorekeep !== 'fight') return null;
   const o = { fid: btId(f.fid), at: btNum(f.at, 0, 9e15, 0), on: !!f.on, cid: btStr(f.cid, 80), round: btNum(f.round, 0, 9999, 0), active: btId(f.active) };
   o.rv = btRvClean(f.rv); o.hb = !!f.hb; o.hpv = f.hpv && typeof f.hpv === 'object' ? { cur: btNum(f.hpv.cur, 0, 9999, 0), temp: btNum(f.hpv.temp, 0, 999, 0) } : null;   // c10: the tracker's HP for this character (c12: an "over" has it too: the HP the fight ended with); c9: the message's revision; hb: its DM sends "DM here" (c9sync.js)
+  o.acks = (Array.isArray(f.acks) ? f.acks : []).slice(0, 40).map(btId).filter(Boolean);
+  o.nak = (Array.isArray(f.nak) ? f.nak : []).slice(-20).map((x) => ({ id: btId(x && x.id), why: ['turn', 'move', 'fight', 'gone'].includes(x && x.why) ? x.why : 'gone' })).filter((x) => x.id);   // 144 (G0); c14: an "over" has them too
   if (!o.on) return o;
   o.you = (Array.isArray(f.you) ? f.you : []).slice(0, 12).map(btId).filter(Boolean);
   o.order = (Array.isArray(f.order) ? f.order : []).slice(0, 80).map((x) => ({ id: btId(x && x.id), n: btStr(x && x.n, 60), ini: btNum(x && x.ini, -99, 99, 0), side: btStr(x && x.side, 10), pc: !!(x && x.pc), hp: ['bld', 'down'].includes(x && x.hp) ? x.hp : '', conds: (Array.isArray(x && x.conds) ? x.conds : []).slice(0, 12).map((y) => btStr(y, 40)), tok: btId(x && x.tok) })).filter((x) => x.id);
@@ -20711,8 +20713,6 @@ function btFightClean(f) {
   o.pets = (Array.isArray(f.pets) ? f.pets : []).slice(0, 8).map((p) => ({ id: btId(p && p.id), n: btStr(p && p.n, 60), hp: btNum(p && p.hp, 0, 9999, 0), max: btNum(p && p.max, 0, 9999, 0), temp: btNum(p && p.temp, 0, 999, 0), ac: btNum(p && p.ac, 0, 50, 10), conds: (Array.isArray(p && p.conds) ? p.conds : []).slice(0, 12).map((y) => btStr(y, 40)), atks: (Array.isArray(p && p.atks) ? p.atks : []).slice(0, 8).map((x) => ({ n: btStr(x && x.n, 60), hit: btNum(x && x.hit, -10, 30, 0), dmg: btStr(x && x.dmg, 40) })), spd: btNum(p && p.spd, 0, 500, 30), by: btId(p && p.by) })).filter((p) => p.id);
   const r = f.rules || {}; o.rules = { move: BT_MOVES.includes(r.move) ? r.move : 'turn', quick: [2, 3].includes(r.quick) ? r.quick : 0, diag: r.diag === 'dmg' ? 'dmg' : 'phb', hits: r.hits === 'ac' ? 'ac' : 'dm', spells: r.spells === 'house' ? 'house' : 'book', swap: r.swap === 'book' ? 'book' : 'free' };
   o.hurt = (Array.isArray(f.hurt) ? f.hurt : []).slice(0, 12).map((h) => ({ id: btId(h && h.id), n: btNum(h && h.n, 0, 999, 0), k: ['dmg', 'heal', 'temp'].includes(h && h.k) ? h.k : '' })).filter((h) => h.id && h.k && h.n > 0);
-  o.acks = (Array.isArray(f.acks) ? f.acks : []).slice(0, 40).map(btId).filter(Boolean);
-  o.nak = (Array.isArray(f.nak) ? f.nak : []).slice(-20).map((x) => ({ id: btId(x && x.id), why: ['turn', 'move', 'fight', 'gone'].includes(x && x.why) ? x.why : 'gone' })).filter((x) => x.id);   // 144 (G0)
   o.hits = (Array.isArray(f.hits) ? f.hits : []).slice(-20).map((h) => ({ id: btId(h && h.id), v: h && h.v === 'hit' ? 'hit' : 'miss' })).filter((h) => h.id);
   return o;
 }
@@ -22875,10 +22875,10 @@ function btHpWatch() {
 /* c13 (ChatGPT's c12 review, D7-13): the HP changes sent and not yet answered are kept on the device (kind bthpp), so a reload before the DM's
    answer keeps them: a refusal then still puts the change back (it goes with the next fight's start), an acceptance just ends the wait
    (never sent twice). Left unanswered: dropped after 60 s in their own fight, 10 minutes for an earlier fight's (never put back) */
-const BT_HPP_ID = 'bthpp';
+const BT_HPP_ID = 'bthpp'; const BT_HPP_MAX = BT_HP_CARRY;   // c14: a change waits for its answer up to a week (was 60 s / 10 min)
 function btHpPendLoad() {
   if (BT.c9.hpPendIn || !PL.store) return; BT.c9.hpPendIn = true;
-  try { const r = PL.store.get(BT_HPP_ID); const L = r && Array.isArray(r.list) ? r.list.filter((p) => p && p.id && Date.now() - (p.at || 0) < 10 * 60e3) : []; const have = new Set(BT.c9.hpPend.map((p) => p.id)); for (const p of L) if (!have.has(p.id)) BT.c9.hpPend.push(p); if (L.length) btC9n('hpPendKept'); } catch (e) { console.warn('pbattle: hp pending', e); }
+  try { const r = PL.store.get(BT_HPP_ID); const L = r && Array.isArray(r.list) ? r.list.filter((p) => p && p.id && Date.now() - (p.at || 0) < BT_HPP_MAX) : []; const have = new Set(BT.c9.hpPend.map((p) => p.id)); for (const p of L) if (!have.has(p.id)) BT.c9.hpPend.push(p); if (L.length) btC9n('hpPendKept'); } catch (e) { console.warn('pbattle: hp pending', e); }
 }
 function btHpPendSave() { if (!PL.store) return; PL.store.put({ id: BT_HPP_ID, kind: 'bthpp', list: BT.c9.hpPend.slice(-20) }).catch(() => {}); }
 /* a change that didn't go (or the DM refused: its fight had ended) goes again: K as before it (c12: a refused one goes with the next fight's start) */
@@ -22902,9 +22902,17 @@ setInterval(() => { try { btHpWatch(); } catch (e) { /* the sheet is drawing */ 
 function btHpSync(f) {
   if (PL_DM || !f || btPracticing()) return; const c = btChar(f.cid); if (!c || !c.hp) return;
   const acks = f.acks || []; const nak = f.nak || []; btHpPendLoad(); const n0 = BT.c9.hpPend.length;
-  for (const p of BT.c9.hpPend) if (nak.some((n) => n.id === p.id) && f.on) { btHpBack(f, c, p); btC9n('hpBack'); }   // c12: refused (its fight had ended first): it goes with this fight's start
-  const keep = (p) => Date.now() - p.at < (p.fid && p.fid !== f.fid ? 10 * 60e3 : 60000);   // c13: an earlier fight's change waits longer for its answer (it comes with the next fight)
-  BT.c9.hpPend = BT.c9.hpPend.filter((p) => !(f.on && (acks.includes(p.id) || nak.some((n) => n.id === p.id))) && keep(p));   // answered (a refusal is put back above, only from a fight that's on)
+  /* c14 (ChatGPT's c13 review, D7-13): the DM's answers come with any fight message, an "over" too (it goes again for 30 minutes after End
+     when they change), so a change is settled whenever its answer arrives: received → done (its K already has it); refused → K back as
+     before it (it goes with the next fight's start, as in c12). A refusal waits for a K to put back (an "over" of a fight this phone never
+     had a K for: the next fight carries one). Kept until answered: the DM keeps its answers, so no time limit decides it (only a week) */
+  const done = new Set();
+  for (const p of BT.c9.hpPend) {
+    if (!nak.some((n) => n.id === p.id)) { if (acks.includes(p.id)) done.add(p.id); continue; }   // received and not refused: taken (a refused one is received too)
+    if (p.cid !== f.cid) continue;
+    if (p.abs || btHpK(f, c)) { btHpBack(f, c, p); btC9n('hpBack'); done.add(p.id); }
+  }
+  BT.c9.hpPend = BT.c9.hpPend.filter((p) => !done.has(p.id) && Date.now() - p.at < BT_HPP_MAX);
   if (BT.c9.hpPend.length !== n0) btHpPendSave();
   if (!f.hpv) return; const K = btHpK(f, c); if (!K) return;   // the fight's start not sent yet
   if (BT.c9.hpPend.some((p) => p.cid === f.cid) || BT.c9.hpBusy) return; const now = btHpNow(c); if (now.cur !== K.cur || now.temp !== K.temp) return;   // c12: an "over" too (the HP the fight ended with: a last hit this phone missed)
