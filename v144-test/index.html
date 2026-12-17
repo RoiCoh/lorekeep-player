@@ -20700,6 +20700,7 @@ function btFightClean(f) {
   const o = { fid: btId(f.fid), at: btNum(f.at, 0, 9e15, 0), on: !!f.on, cid: btStr(f.cid, 80), round: btNum(f.round, 0, 9999, 0), active: btId(f.active) };
   o.rv = btRvClean(f.rv); o.hb = !!f.hb; o.hpv = f.hpv && typeof f.hpv === 'object' ? { cur: btNum(f.hpv.cur, 0, 9999, 0), temp: btNum(f.hpv.temp, 0, 999, 0) } : null;   // c10: the tracker's HP for this character (c12: an "over" has it too: the HP the fight ended with); c9: the message's revision; hb: its DM sends "DM here" (c9sync.js)
   o.acks = (Array.isArray(f.acks) ? f.acks : []).slice(0, 40).map(btId).filter(Boolean);
+  o.hpa = (Array.isArray(f.hpa) ? f.hpa : []).slice(-200).map((x) => (Array.isArray(x) ? [btId(x[0]), x[1] ? 1 : 0] : null)).filter((x) => x && x[0]);   // c15: each HP change's answer (1 taken, 0 refused)
   o.nak = (Array.isArray(f.nak) ? f.nak : []).slice(-20).map((x) => ({ id: btId(x && x.id), why: ['turn', 'move', 'fight', 'gone'].includes(x && x.why) ? x.why : 'gone' })).filter((x) => x.id);   // 144 (G0); c14: an "over" has them too
   if (!o.on) return o;
   o.you = (Array.isArray(f.you) ? f.you : []).slice(0, 12).map(btId).filter(Boolean);
@@ -20910,7 +20911,7 @@ function btPicUrl(F) {
 async function btSend(a, quiet) {
   if (BT.pf && BT.pf.on && PL.c && BT.pf.on === PL.c.id) return pfTake(a);   // pbprac.js: to the pretend DM, not the mailbox
   const F = btF(); if (!F) return false; const b = syncBoxFor(F.cid); const svc = b && syncSvcFor(b); if (!svc) { if (!quiet) plToast({ label: S$('btNoLink'), bad: true }); return false; }
-  const id = uid(); const msg = Object.assign({ lorekeep: 'act', v: BT_V, fid: F.fid, id, ch: PL.c ? PL.c.id : '', tk: F.round + ':' + F.active }, a);   // 144 (G0): whose, which turn
+  const id = a.id || uid(); const msg = Object.assign({ lorekeep: 'act', v: BT_V, fid: F.fid, id, ch: PL.c ? PL.c.id : '', tk: F.round + ':' + F.active }, a);   // 144 (G0): whose, which turn; c15: an HP change sent again keeps its id and fight (c9sync.js btHpAgain)
   try { await LKSyncBox.post(svc, b.box, 'act', await lkEncode(msg)); } catch (e) { console.warn('pbattle: send', e); if (!quiet) plToast({ label: S$('btSendFailed'), bad: true }); return false; }
   BT.pend.push({ id, a: a.a, at: Date.now(), tok: a.tok || '', ft: a.ft || 0 }); return id;
 }
@@ -22857,20 +22858,36 @@ function btHpK(F, c) {
   if (F.on && r && r.K && r.fid !== F.fid && Date.now() - (r.at || 0) < BT_HP_CARRY) { const K = { cur: r.K.cur, temp: r.K.temp, max: r.K.max, st: { cur: r.K.cur, temp: r.K.temp } }; btHpKeep(F, c, K); btC9n('hpCarry'); return K; }
   return (BT.c9.hpK[k] = null);
 }
-function btHpKeep(F, c, K) { BT.c9.hpK[F.fid + ':' + c.id] = K; PL.store.put({ id: btHpKey(F, c), kind: 'bthp', fid: F.fid, K, at: Date.now() }).catch(() => {}); }
+/* c15: K's own ledger: the changes folded into it (inc) and those put back (back), so a reload between two writes neither folds nor puts
+   back a change twice. A new K keeps the ledger of the one before it (the next fight's too) */
+function btHpLed(F, c) { const r = PL.store.get(btHpKey(F, c)); const K = BT.c9.hpK[F.fid + ':' + c.id] || (r && r.K); return { inc: (K && Array.isArray(K.inc) && K.inc) || [], back: (K && Array.isArray(K.back) && K.back) || [] }; }
+function btHpKeep(F, c, K) {
+  if (K && (!K.inc || !K.back)) { const L = btHpLed(F, c); K = Object.assign({}, K, { inc: K.inc || L.inc, back: K.back || L.back }); }
+  BT.c9.hpK[F.fid + ':' + c.id] = K; PL.store.put({ id: btHpKey(F, c), kind: 'bthp', fid: F.fid, K, at: Date.now() }).catch(() => {}); }
 function btHpWatch() {
   if (PL_DM || !PL.store || !PL.c || BT.c9.hpBusy) return; const F = btF(); if (!F || !F.on || !F.hb || btPracticing()) return; const c = btChar(F.cid); if (!c || !c.hp) return;
+  btHpPendLoad(); { const u = BT.c9.hpPend.find((p) => p.sent === 0 && p.m && p.cid === F.cid); if (u) { btHpAgain(F, c, u); return; } }   // c15
   const now = btHpNow(c); if (!now.max) return; const K = btHpK(F, c);
   if (K && K.cur === now.cur && K.temp === now.temp && K.max === now.max) { if (K.st) btHpKeep(F, c, { cur: K.cur, temp: K.temp, max: K.max }); return; }   // c12: nothing changed since the last fight: the tracker's HP stands
   if (Date.now() - BT.c9.hpAt < 1500) return; BT.c9.hpAt = Date.now();
   const msg = K ? { a: 'hp', cur: now.cur, temp: now.temp, max: now.max, hd: now.cur - K.cur, ht: now.temp - K.temp } : { a: 'hp', abs: 1, cur: now.cur, temp: now.temp, max: now.max, hs: ((c.fight && c.fight.hs) || []).slice(-30) };   // c11 (D7-13): the fight's start says which of the DM's damage the sheet already has (hs)
   if (K && K.st) msg.st = { cur: K.st.cur + msg.hd, temp: K.st.temp + msg.ht };   // c12: the player's change since the last fight (the sheet before this fight's damage)
-  BT.c9.hpBusy = true;
-  btHpKeep(F, c, msg.abs ? { cur: now.cur, temp: now.temp, max: now.max } : { cur: K.cur + msg.hd, temp: K.temp + msg.ht, max: now.max });   // c11: kept before it goes: the DM's damage taken while it goes moves it (btHurtTake), never counted twice
-  btSend(msg, true).then((id) => {
-    if (!id) { btHpBack(F, c, msg); return; }   // not sent: as before
-    BT.pend = BT.pend.filter((p) => p.id !== id); btHpPendLoad(); BT.c9.hpPend.push({ id, at: Date.now(), fid: F.fid, cid: F.cid, abs: !!msg.abs, hd: msg.hd || 0, ht: msg.ht || 0, st: msg.st || null }); btHpPendSave(); btC9n(msg.abs ? 'hpAbs' : msg.st ? 'hpSt' : 'hp');
+  BT.c9.hpBusy = true; const id = uid(); msg.id = id; const L = btHpLed(F, c);
+  /* c15: the waiting entry (with the message, not yet sent) is written before K and before the send: a reload in between sends the same
+     change again under the same id (the DM takes an id once), never a second one */
+  btHpPendLoad(); BT.c9.hpPend.push({ id, at: Date.now(), fid: F.fid, cid: F.cid, abs: !!msg.abs, hd: msg.hd || 0, ht: msg.ht || 0, st: msg.st || null, m: msg, sent: 0 }); btHpPendSave();
+  btHpKeep(F, c, Object.assign(msg.abs ? { cur: now.cur, temp: now.temp, max: now.max } : { cur: K.cur + msg.hd, temp: K.temp + msg.ht, max: now.max }, { inc: L.inc.concat(id).slice(-40), back: L.back }));   // c11: kept before it goes: the DM's damage taken while it goes moves it (btHurtTake), never counted twice
+  btSend(msg, true).then((sid) => {
+    if (!sid) { BT.c9.hpPend = BT.c9.hpPend.filter((p) => p.id !== id); btHpPendSave(); btHpBack(F, c, msg); return; }   // not sent: as before
+    BT.pend = BT.pend.filter((p) => p.id !== sid); const p = BT.c9.hpPend.find((x) => x.id === id); if (p) { p.sent = 1; delete p.m; btHpPendSave(); } btC9n(msg.abs ? 'hpAbs' : msg.st ? 'hpSt' : 'hp');
   }).catch(() => {}).finally(() => { BT.c9.hpBusy = false; });
+}
+/* c15: a change whose send a reload cut off (sent 0): folded into K if K hadn't been written yet, then sent again, same id and fight */
+function btHpAgain(F, c, u) {
+  const L = btHpLed(F, c); const K = btHpK(F, c);
+  if (!L.inc.includes(u.id) && !L.back.includes(u.id)) { const m = u.m; btHpKeep(F, c, Object.assign(u.abs || !K ? { cur: m.cur, temp: m.temp, max: m.max } : { cur: K.cur + u.hd, temp: K.temp + u.ht, max: K.max }, K && K.st && !u.abs ? { st: K.st } : {}, { inc: L.inc.concat(u.id).slice(-40), back: L.back })); btC9n('hpFold'); }
+  BT.c9.hpBusy = true;
+  btSend(Object.assign({}, u.m, { id: u.id, fid: u.fid }), true).then((sid) => { if (sid) { BT.pend = BT.pend.filter((p) => p.id !== sid); u.sent = 1; delete u.m; btHpPendSave(); btC9n('hpAgain'); } }).catch(() => {}).finally(() => { BT.c9.hpBusy = false; });
 }
 /* c13 (ChatGPT's c12 review, D7-13): the HP changes sent and not yet answered are kept on the device (kind bthpp), so a reload before the DM's
    answer keeps them: a refusal then still puts the change back (it goes with the next fight's start), an acceptance just ends the wait
@@ -22880,12 +22897,14 @@ function btHpPendLoad() {
   if (BT.c9.hpPendIn || !PL.store) return; BT.c9.hpPendIn = true;
   try { const r = PL.store.get(BT_HPP_ID); const L = r && Array.isArray(r.list) ? r.list.filter((p) => p && p.id && Date.now() - (p.at || 0) < BT_HPP_MAX) : []; const have = new Set(BT.c9.hpPend.map((p) => p.id)); for (const p of L) if (!have.has(p.id)) BT.c9.hpPend.push(p); if (L.length) btC9n('hpPendKept'); } catch (e) { console.warn('pbattle: hp pending', e); }
 }
-function btHpPendSave() { if (!PL.store) return; PL.store.put({ id: BT_HPP_ID, kind: 'bthpp', list: BT.c9.hpPend.slice(-20) }).catch(() => {}); }
+function btHpPendSave() { if (!PL.store) return; PL.store.put({ id: BT_HPP_ID, kind: 'bthpp', list: BT.c9.hpPend.slice(-50) }).catch(() => {}); }
 /* a change that didn't go (or the DM refused: its fight had ended) goes again: K as before it (c12: a refused one goes with the next fight's start) */
 function btHpBack(F, c, m) {
   const K = btHpK(F, c); if (m.abs || !K) { btHpKeep(F, c, null); return; }
+  if (m.id && Array.isArray(K.back) && K.back.includes(m.id)) return;   // c15: put back once (a reload before the waiting list was written)
   const st = K.st ? { cur: K.st.cur - m.hd, temp: K.st.temp - m.ht } : m.st ? { cur: m.st.cur - m.hd, temp: m.st.temp - m.ht } : null;
-  btHpKeep(F, c, Object.assign({ cur: K.cur - m.hd, temp: K.temp - m.ht, max: K.max }, st ? { st } : {}));
+  const L = btHpLed(F, c);
+  btHpKeep(F, c, Object.assign({ cur: K.cur - m.hd, temp: K.temp - m.ht, max: K.max }, st ? { st } : {}, { inc: L.inc.filter((x) => x !== m.id), back: m.id ? L.back.concat(m.id).slice(-40) : L.back }));
 }
 setInterval(() => { try { btHpWatch(); } catch (e) { /* the sheet is drawing */ } }, 1500);
 {
@@ -22906,9 +22925,10 @@ function btHpSync(f) {
      when they change), so a change is settled whenever its answer arrives: received → done (its K already has it); refused → K back as
      before it (it goes with the next fight's start, as in c12). A refusal waits for a K to put back (an "over" of a fight this phone never
      had a K for: the next fight carries one). Kept until answered: the DM keeps its answers, so no time limit decides it (only a week) */
-  const done = new Set();
+  const done = new Set(); const hpa = new Map((f.hpa || []).map((x) => [x[0], x[1]]));   // c15: the HP answers (never pushed out by other acts) first
   for (const p of BT.c9.hpPend) {
-    if (!nak.some((n) => n.id === p.id)) { if (acks.includes(p.id)) done.add(p.id); continue; }   // received and not refused: taken (a refused one is received too)
+    const h = hpa.get(p.id); const no = h === 0 || (h === undefined && nak.some((n) => n.id === p.id));
+    if (!no) { if (h === 1 || acks.includes(p.id)) done.add(p.id); continue; }   // received and not refused: taken (a refused one is received too)
     if (p.cid !== f.cid) continue;
     if (p.abs || btHpK(f, c)) { btHpBack(f, c, p); btC9n('hpBack'); done.add(p.id); }
   }
