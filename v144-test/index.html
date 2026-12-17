@@ -22869,9 +22869,18 @@ function btHpWatch() {
   btHpKeep(F, c, msg.abs ? { cur: now.cur, temp: now.temp, max: now.max } : { cur: K.cur + msg.hd, temp: K.temp + msg.ht, max: now.max });   // c11: kept before it goes: the DM's damage taken while it goes moves it (btHurtTake), never counted twice
   btSend(msg, true).then((id) => {
     if (!id) { btHpBack(F, c, msg); return; }   // not sent: as before
-    BT.pend = BT.pend.filter((p) => p.id !== id); BT.c9.hpPend.push({ id, at: Date.now(), fid: F.fid, cid: F.cid, abs: !!msg.abs, hd: msg.hd || 0, ht: msg.ht || 0, st: msg.st || null }); btC9n(msg.abs ? 'hpAbs' : msg.st ? 'hpSt' : 'hp');
+    BT.pend = BT.pend.filter((p) => p.id !== id); btHpPendLoad(); BT.c9.hpPend.push({ id, at: Date.now(), fid: F.fid, cid: F.cid, abs: !!msg.abs, hd: msg.hd || 0, ht: msg.ht || 0, st: msg.st || null }); btHpPendSave(); btC9n(msg.abs ? 'hpAbs' : msg.st ? 'hpSt' : 'hp');
   }).catch(() => {}).finally(() => { BT.c9.hpBusy = false; });
 }
+/* c13 (ChatGPT's c12 review, D7-13): the HP changes sent and not yet answered are kept on the device (kind bthpp), so a reload before the DM's
+   answer keeps them: a refusal then still puts the change back (it goes with the next fight's start), an acceptance just ends the wait
+   (never sent twice). Left unanswered: dropped after 60 s in their own fight, 10 minutes for an earlier fight's (never put back) */
+const BT_HPP_ID = 'bthpp';
+function btHpPendLoad() {
+  if (BT.c9.hpPendIn || !PL.store) return; BT.c9.hpPendIn = true;
+  try { const r = PL.store.get(BT_HPP_ID); const L = r && Array.isArray(r.list) ? r.list.filter((p) => p && p.id && Date.now() - (p.at || 0) < 10 * 60e3) : []; const have = new Set(BT.c9.hpPend.map((p) => p.id)); for (const p of L) if (!have.has(p.id)) BT.c9.hpPend.push(p); if (L.length) btC9n('hpPendKept'); } catch (e) { console.warn('pbattle: hp pending', e); }
+}
+function btHpPendSave() { if (!PL.store) return; PL.store.put({ id: BT_HPP_ID, kind: 'bthpp', list: BT.c9.hpPend.slice(-20) }).catch(() => {}); }
 /* a change that didn't go (or the DM refused: its fight had ended) goes again: K as before it (c12: a refused one goes with the next fight's start) */
 function btHpBack(F, c, m) {
   const K = btHpK(F, c); if (m.abs || !K) { btHpKeep(F, c, null); return; }
@@ -22892,9 +22901,11 @@ setInterval(() => { try { btHpWatch(); } catch (e) { /* the sheet is drawing */ 
    a sheet that differs takes the tracker's HP */
 function btHpSync(f) {
   if (PL_DM || !f || btPracticing()) return; const c = btChar(f.cid); if (!c || !c.hp) return;
-  const acks = f.acks || []; const nak = f.nak || [];
+  const acks = f.acks || []; const nak = f.nak || []; btHpPendLoad(); const n0 = BT.c9.hpPend.length;
   for (const p of BT.c9.hpPend) if (nak.some((n) => n.id === p.id) && f.on) { btHpBack(f, c, p); btC9n('hpBack'); }   // c12: refused (its fight had ended first): it goes with this fight's start
-  BT.c9.hpPend = BT.c9.hpPend.filter((p) => !acks.includes(p.id) && !nak.some((n) => n.id === p.id) && Date.now() - p.at < 60000);
+  const keep = (p) => Date.now() - p.at < (p.fid && p.fid !== f.fid ? 10 * 60e3 : 60000);   // c13: an earlier fight's change waits longer for its answer (it comes with the next fight)
+  BT.c9.hpPend = BT.c9.hpPend.filter((p) => !(f.on && (acks.includes(p.id) || nak.some((n) => n.id === p.id))) && keep(p));   // answered (a refusal is put back above, only from a fight that's on)
+  if (BT.c9.hpPend.length !== n0) btHpPendSave();
   if (!f.hpv) return; const K = btHpK(f, c); if (!K) return;   // the fight's start not sent yet
   if (BT.c9.hpPend.some((p) => p.cid === f.cid) || BT.c9.hpBusy) return; const now = btHpNow(c); if (now.cur !== K.cur || now.temp !== K.temp) return;   // c12: an "over" too (the HP the fight ended with: a last hit this phone missed)
   const v = f.hpv; if (v.cur === now.cur && v.temp === now.temp) return;
