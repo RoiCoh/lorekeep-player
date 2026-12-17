@@ -20698,7 +20698,7 @@ function btActClean(a) {
 function btFightClean(f) {
   if (!f || f.lorekeep !== 'fight') return null;
   const o = { fid: btId(f.fid), at: btNum(f.at, 0, 9e15, 0), on: !!f.on, cid: btStr(f.cid, 80), round: btNum(f.round, 0, 9999, 0), active: btId(f.active) };
-  o.rv = btRvClean(f.rv); o.hb = !!f.hb;   // c9: the message's revision; hb: its DM sends "DM here" (c9sync.js)
+  o.rv = btRvClean(f.rv); o.hb = !!f.hb; o.hpv = f.on && f.hpv && typeof f.hpv === 'object' ? { cur: btNum(f.hpv.cur, 0, 9999, 0), temp: btNum(f.hpv.temp, 0, 999, 0) } : null;   // c10: the tracker's HP for this character; c9: the message's revision; hb: its DM sends "DM here" (c9sync.js)
   if (!o.on) return o;
   o.you = (Array.isArray(f.you) ? f.you : []).slice(0, 12).map(btId).filter(Boolean);
   o.order = (Array.isArray(f.order) ? f.order : []).slice(0, 80).map((x) => ({ id: btId(x && x.id), n: btStr(x && x.n, 60), ini: btNum(x && x.ini, -99, 99, 0), side: btStr(x && x.side, 10), pc: !!(x && x.pc), hp: ['bld', 'down'].includes(x && x.hp) ? x.hp : '', conds: (Array.isArray(x && x.conds) ? x.conds : []).slice(0, 12).map((y) => btStr(y, 40)), tok: btId(x && x.tok) })).filter((x) => x.id);
@@ -22753,7 +22753,7 @@ function btAdopt(f, b) {
   };
 }
 /* ---------------- c9: the phone's side ---------------- */
-BT.here = {}; BT.c9 = { t0: Date.now(), fetchAt: {}, readAt: {}, liveAt: {}, away: false, hpK: {}, hpBusy: false, hpAt: 0, n: {} };
+BT.here = {}; BT.c9 = { fetchAt: {}, readAt: {}, liveAt: {}, away: false, hpK: {}, hpBusy: false, hpAt: 0, hpPend: [], n: {} };
 const btC9n = (k) => { BT.c9.n[k] = (BT.c9.n[k] || 0) + 1; };
 /* one turn in the line of the mailbox's messages (as a stream's): never beside a read */
 function btC9Q(fn) {
@@ -22762,8 +22762,9 @@ function btC9Q(fn) {
 }
 SYNC_OUT_KINDS.here = async (m, b) => {
   if (typeof m.d !== 'string' || b.gone) return true; let h = null; try { h = btHereClean(await lkDecode(m.d)); } catch (e) { return true; } if (!h) return true;
-  const was = BT.here[b.box]; if (was && was.hn && h.hn && !btRvGt(h.hn, was.hn)) return true;   // read again, or an older one: not news
-  BT.here[b.box] = Object.assign(h, { at: Date.now() }); btC9n('here');
+  const was = BT.here[b.box]; const kept = PL.store.get('bthn' + b.box); const last = (was && was.hn) || (kept && kept.hn) || null;
+  if (last && h.hn && !btRvGt(h.hn, last)) return true;   // read again, or an older one (c10: one read before a reload too): not news
+  BT.here[b.box] = Object.assign(h, { at: Date.now() }); btC9n('here'); if (h.hn) PL.store.put({ id: 'bthn' + b.box, kind: 'bthn', hn: h.hn }).catch(() => {});
   if (btBehind(h)) setTimeout(() => { btFetch(b.box, h.fk).catch(() => {}); }, 0);   // after this hand-in (it holds the line)
   setTimeout(btAwayCheck, 0); return true;
 };
@@ -22791,10 +22792,11 @@ function btRelisten(box) {
   const now = Date.now(); if (now - (BT.c9.liveAt[box] || 0) < 15000) return; BT.c9.liveAt[box] = now;
   try { const x = SYNC_LV.s.get('out:' + box); if (x) { btC9n('relisten'); syncLiveGo(x); } } catch (e) { /* no stream on this page */ }
 }
-/* how long since the DM was last heard in this fight: its "here", the fight itself, the page's start */
+/* how long since the DM was last heard in this fight: its "here", the fight itself (c10, ChatGPT's c9 review: never the page's start: a
+   reload while held stays held until the DM is heard) */
 function btQuiet(F) {
   const b = syncBoxFor(F.cid); const h = b && BT.here[b.box]; const r = PL.store.get(btRecId(F.cid));
-  return Date.now() - Math.max(h ? h.at : 0, r && r.f && r.f.fid === F.fid ? r.got || 0 : 0, BT.c9.t0);
+  return Date.now() - Math.max(h ? h.at : 0, r && r.f && r.f.fid === F.fid ? r.got || 0 : 0);
 }
 function btDmAway(F0) {
   if (PL_DM || !PL.store || btPracticing()) return false; const F = F0 || btF();
@@ -22808,7 +22810,7 @@ setInterval(() => {
   if (document.visibilityState === 'visible') {
     const want = new Set(); let F = null; try { F = btF(); } catch (e) { F = null; }
     if (F && F.on && F.hb && !btPracticing() && btQuiet(F) > BT_HERE_LATE) { const b = syncBoxFor(F.cid); if (b) want.add(b.box); }
-    for (const [box, h] of Object.entries(BT.here)) { const q = Date.now() - h.at; if (q > BT_HERE_LATE && q < BT_HERE_AFTER && (h.live || (F && F.on))) want.add(box); }
+    for (const [box, h] of Object.entries(BT.here)) { const q = Date.now() - h.at; if (q > BT_HERE_LATE && q < BT_HERE_AFTER) want.add(box); }   // c10 (ChatGPT's c9 review, D7-12): after End too (the next encounter's message may be missed the same way)
     for (const box of want) { btRead(box).catch(() => {}); btRelisten(box); }
   }
   btAwayCheck();
@@ -22851,7 +22853,7 @@ function btHpWatch() {
   const msg = K ? { a: 'hp', cur: now.cur, temp: now.temp, max: now.max, hd: now.cur - K.cur, ht: now.temp - K.temp } : { a: 'hp', abs: 1, cur: now.cur, temp: now.temp, max: now.max };
   BT.c9.hpBusy = true;
   btSend(msg, true).then((id) => {
-    if (!id) return; BT.pend = BT.pend.filter((p) => p.id !== id); btC9n(msg.abs ? 'hpAbs' : 'hp');
+    if (!id) return; BT.pend = BT.pend.filter((p) => p.id !== id); BT.c9.hpPend.push({ id, at: Date.now() }); btC9n(msg.abs ? 'hpAbs' : 'hp');
     const K2 = btHpK(F, c); btHpKeep(F, c, msg.abs || !K2 ? { cur: now.cur, temp: now.temp, max: now.max } : { cur: K2.cur + msg.hd, temp: K2.temp + msg.ht, max: now.max });
   }).catch(() => {}).finally(() => { BT.c9.hpBusy = false; });
 }
@@ -22861,6 +22863,24 @@ setInterval(() => { try { btHpWatch(); } catch (e) { /* the sheet is drawing */ 
   btHurtTake = function (c, f) {   // eslint-disable-line no-func-assign
     const b4 = c && c.hp && f && f.on ? btHpNow(c) : null; const r = take0.apply(this, arguments);
     try { if (b4) { const K = btHpK(f, c); if (K) { const af = btHpNow(c); if (af.cur !== b4.cur || af.temp !== b4.temp) { btHpKeep(f, c, { cur: K.cur + af.cur - b4.cur, temp: K.temp + af.temp - b4.temp, max: K.max }); btC9n('hurtK'); } } } } catch (e) { console.warn('pbattle: hp', e); }
+    return r;
+  };
+}
+/* c10 (ChatGPT's c9 review, D7-13; Roi: the DM's app is authoritative): each fight message carries the HP the tracker has for this
+   character (hpv), as of the damage in its hurt list. With nothing of the player's on its way (every HP message answered, no change unsent),
+   a sheet that differs takes the tracker's HP */
+function btHpSync(f) {
+  if (PL_DM || !f || !f.on || !f.hpv || btPracticing()) return; const c = btChar(f.cid); if (!c || !c.hp) return; const K = btHpK(f, c); if (!K) return;   // the fight's start not sent yet
+  BT.c9.hpPend = BT.c9.hpPend.filter((p) => !f.acks.includes(p.id) && !f.nak.some((n) => n.id === p.id) && Date.now() - p.at < 60000);
+  if (BT.c9.hpPend.length || BT.c9.hpBusy) return; const now = btHpNow(c); if (now.cur !== K.cur || now.temp !== K.temp) return;
+  const v = f.hpv; if (v.cur === now.cur && v.temp === now.temp) return;
+  svChange((x) => { x.hp.cur = v.cur; x.hp.temp = v.temp; }); btHpKeep(f, c, { cur: v.cur, temp: v.temp, max: K.max }); btC9n('hpFix');
+}
+{
+  const take0 = btTake;
+  btTake = async function (f) {   // eslint-disable-line no-func-assign
+    const r = await take0.apply(this, arguments);
+    try { const k = f && f.cid && PL.store.get(btRecId(f.cid)); if (k && k.f && k.f.fid === f.fid && JSON.stringify(k.f.rv) === JSON.stringify(f.rv)) btHpSync(f); } catch (e) { console.warn('pbattle: hp sync', e); }   // only a message taken (not a late one passed over)
     return r;
   };
 }
