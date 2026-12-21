@@ -21353,7 +21353,7 @@ function btActClean(a) {
   if (a.a === 'areax') o.tp = { id: btId(a.tp && a.tp.id) };
   if (a.a === 'aream') { const t = a.tp || {}; o.tp = { id: btId(t.id), x: btNum(t.x, -1, 2, 0.5), y: btNum(t.y, -1, 2, 0.5), a: btNum(t.a, -360, 360, 0) }; if (!o.tp.id) return null; }
   if (a.a === 'conc') o.name = btStr(a.name, 60);
-  if (a.a === 'hp') { o.cur = btNum(a.cur, 0, 9999, 0); o.temp = btNum(a.temp, 0, 999, 0); o.max = btNum(a.max, 1, 9999, 1); o.abs = !!a.abs; o.hd = btNum(a.hd, -9999, 9999, 0); o.ht = btNum(a.ht, -999, 999, 0); if (o.abs || Array.isArray(a.hs)) o.hs = (Array.isArray(a.hs) ? a.hs : []).slice(-40).map(btId).filter(Boolean); if (!o.abs && a.st && typeof a.st === 'object') o.st = { cur: btNum(a.st.cur, 0, 9999, 0), temp: btNum(a.st.temp, 0, 999, 0) }; }   // c12: st = the sheet before this fight's damage (its change since the last fight comes first)   // c11 (D7-13): hs = the DM's damage the sheet already had   // c9 (the HP rule): the sheet's HP, at the fight's start (abs) or as a change (hd, ht)
+  if (a.a === 'hp') { o.cur = btNum(a.cur, 0, 9999, 0); o.temp = btNum(a.temp, 0, 999, 0); o.max = btNum(a.max, 1, 9999, 1); o.abs = !!a.abs; o.hd = btNum(a.hd, -9999, 9999, 0); o.ht = btNum(a.ht, -999, 999, 0); if (a.hz) o.hz = 1; if (o.abs || Array.isArray(a.hs)) o.hs = (Array.isArray(a.hs) ? a.hs : []).slice(-40).map(btId).filter(Boolean); if (!o.abs && a.st && typeof a.st === 'object') o.st = { cur: btNum(a.st.cur, 0, 9999, 0), temp: btNum(a.st.temp, 0, 999, 0) }; }   // c12: st = the sheet before this fight's damage (its change since the last fight comes first)   // c11 (D7-13): hs = the DM's damage the sheet already had   // c9 (the HP rule): the sheet's HP, at the fight's start (abs) or as a change (hd, ht)
   return o.fid && o.id ? o : null;
 }
 /* what the phone takes from the DM's app */
@@ -21376,7 +21376,7 @@ function btFightClean(f) {
   o.areas = (Array.isArray(f.areas) ? f.areas : []).slice(0, 40).map(btAreaClean).filter(Boolean);
   o.pets = (Array.isArray(f.pets) ? f.pets : []).slice(0, 8).map((p) => ({ id: btId(p && p.id), n: btStr(p && p.n, 60), hp: btNum(p && p.hp, 0, 9999, 0), max: btNum(p && p.max, 0, 9999, 0), temp: btNum(p && p.temp, 0, 999, 0), ac: btNum(p && p.ac, 0, 50, 10), conds: (Array.isArray(p && p.conds) ? p.conds : []).slice(0, 12).map((y) => btStr(y, 40)), atks: (Array.isArray(p && p.atks) ? p.atks : []).slice(0, 8).map((x) => ({ n: btStr(x && x.n, 60), hit: btNum(x && x.hit, -10, 30, 0), dmg: btStr(x && x.dmg, 40) })), spd: btNum(p && p.spd, 0, 500, 30), by: btId(p && p.by) })).filter((p) => p.id);
   const r = f.rules || {}; o.rules = { move: BT_MOVES.includes(r.move) ? r.move : 'turn', quick: [2, 3].includes(r.quick) ? r.quick : 0, diag: r.diag === 'dmg' ? 'dmg' : 'phb', hits: r.hits === 'ac' ? 'ac' : 'dm', spells: r.spells === 'house' ? 'house' : 'book', swap: r.swap === 'book' ? 'book' : 'free', toDm: r.toDm === 'off' ? 'off' : r.toDm === 'on' ? 'on' : '' };
-  o.hurt = (Array.isArray(f.hurt) ? f.hurt : []).slice(0, 12).map((h) => Object.assign({ id: btId(h && h.id), n: btNum(h && h.n, 0, 999, 0), k: ['dmg', 'heal', 'temp'].includes(h && h.k) ? h.k : '' }, h && (h.k === 'dmg' || h.k === 'heal') && Number(h.r) > Number(h.n) ? { r: btNum(h.r, 0, 9999, 0) } : {}, h && h.k === 'dmg' && h.c ? { c: 1 } : {})).filter((h) => h.id && h.k && h.n > 0);   // 146: r = the hit's own damage; C146-01: c = a critical (before the tracker's floor at 0)
+  o.hurt = (Array.isArray(f.hurt) ? f.hurt : []).slice(0, 12).map((h) => Object.assign({ id: btId(h && h.id), n: btNum(h && h.n, 0, 999, 0), k: ['dmg', 'heal', 'temp'].includes(h && h.k) ? h.k : '' }, h && (h.k === 'dmg' || h.k === 'heal') && Number(h.r) > Number(h.n) ? { r: btNum(h.r, 0, 9999, 0) } : {}, h && h.k === 'dmg' && h.c ? { c: 1 } : {})).filter((h) => h.id && h.k && (h.n > 0 || h.r > 0));   // 146: r = the hit's own damage; C146-01: c = a critical (before the tracker's floor at 0); C146-10: n 0 with r = a hit at 0 HP that took nothing there
   o.hits = (Array.isArray(f.hits) ? f.hits : []).slice(-20).map((h) => ({ id: btId(h && h.id), v: h && h.v === 'hit' ? 'hit' : 'miss' })).filter((h) => h.id);
   return o;
 }
@@ -22545,13 +22545,15 @@ function btStdMoreHTML(c) {
    Temp (temp HP first, 0 HP, the concentration save that lights Defense) */
 function btHurtTake(c, f) {
   const b4 = c && c.hp && f && f.on ? btHpNow(c) : null;   // c9sync.js btHurtK: the HP rule's K moves with what is taken here (146: folded in from its wrap)
+  let took = [];
   try {
     if (!f.on || !c.fight || PL.c !== c) return;
     const q = PL.store && PL.store.get('btq' + c.id); const seen = new Set(c.fight.hs || []); const ids = new Set();   // 144 (G1): with what waited for this character
     const nu = [...((q && q.hurt) || []), ...(f.hurt || [])].filter((h) => !seen.has(h.id) && !ids.has(h.id) && ids.add(h.id));
     if (q) PL.store.remove(q.id).catch(() => {}); if (!nu.length) return;
-    c.fight.hs = [...seen, ...nu.map((h) => h.id)].slice(-30); svSave();
+    took = nu.map((h) => h.id); c.fight.hs = [...seen, ...took].slice(-30); svSave();
     for (const h of nu) {
+      if (!h.n && csInt(c.hp.cur) === 0 && csInt(c.hp.temp) === 0) continue;   // C146-10: a hit at 0 HP: nothing to take here either (only noted in hs, as before: the DM keeps those death saves); a sheet healed before it takes it whole (r)
       const n = (h.k === 'dmg' || h.k === 'heal') && h.r > h.n ? h.r : h.n;   // C146-05: a heal's own amount too (the tracker's cap isn't this sheet's)   // 146 (ST-079's residual): the hit's own damage (24 on the tracker's 22 HP: this sheet may have temp HP the tracker hadn't yet)
       PL.amt = n; PL.dmgType = null; const el = document.getElementById('sv-amt'); if (el) el.value = String(n);
       const was0 = csInt(c.hp.cur) === 0 && !c.dead;
@@ -22559,7 +22561,7 @@ function btHurtTake(c, f) {
       if (h.k === 'dmg' && h.c && was0 && !c.dead && c.death) { c.death.f = Math.min(3, csInt(c.death.f) + 1); csDeadCheck(c); svSave(); }   /* C146-01: a critical at 0 HP is two failures here too (the sheet's Damage counted one) */
       BT.say = { t: SF$(h.k === 'dmg' ? 'pbrDmDmg' : h.k === 'heal' ? 'pbrDmHeal' : 'pbrDmTemp', { n }), at: Date.now() };
     }
-  } finally { btHurtK(c, f, b4); }
+  } finally { btHurtK(c, f, b4, took); }
 }
 
 /* (4) your concentration reaches the DM's tracker as a status (its own rules then end the spell's areas and summons), and your concentration
@@ -23632,7 +23634,9 @@ function btHpWatch(now0) {
   const now = btHpNow(c); if (!now.max) return; const K = btHpK(F, c);
   if (K && K.cur === now.cur && K.temp === now.temp && K.max === now.max) { if (K.st) btHpKeep(F, c, { cur: K.cur, temp: K.temp, max: K.max }); return; }   // c12: nothing changed since the last fight: the tracker's HP stands
   if (!now0 && Date.now() - BT.c9.hpAt < 1500) return; BT.c9.hpAt = Date.now();   // ST-079: a change from the sheet (btHpSoon) never waits for the tick's pause
-  const msg = K ? { a: 'hp', cur: now.cur, temp: now.temp, max: now.max, hd: now.cur - K.cur, ht: now.temp - K.temp, hs: ((c.fight && c.fight.hs) || []).slice(-30) } : { a: 'hp', abs: 1, cur: now.cur, temp: now.temp, max: now.max, hs: ((c.fight && c.fight.hs) || []).slice(-30) };   // c11 (D7-13): the fight's start says which of the DM's damage the sheet already has (hs)
+  const un = new Set((K && K.un) || []);   // C146-10: the DM's changes the sheet took while this change couldn't go: left out of hs, as the change was made before them
+  const msg = K ? { a: 'hp', cur: now.cur, temp: now.temp, max: now.max, hd: now.cur - K.cur, ht: now.temp - K.temp, hs: ((c.fight && c.fight.hs) || []).filter((x) => !un.has(x)).slice(-30) } : { a: 'hp', abs: 1, cur: now.cur, temp: now.temp, max: now.max, hs: ((c.fight && c.fight.hs) || []).slice(-30) };   // c11 (D7-13): the fight's start says which of the DM's damage the sheet already has (hs)
+  msg.hz = 1;   // C146-10: this phone hears of hits at 0 HP too, so one missing from hs came after this change
   if (K && K.st) msg.st = { cur: K.st.cur + msg.hd, temp: K.st.temp + msg.ht };   // c12: the player's change since the last fight (the sheet before this fight's damage)
   BT.c9.hpBusy = true; const id = uid(); msg.id = id; const L = btHpLed(F, c);
   /* c15: the waiting entry (with the message, not yet sent) is written before K and before the send: a reload in between sends the same
@@ -23662,17 +23666,19 @@ function btHpPendLoad() {
 }
 function btHpPendSave() { if (!PL.store) return; PL.store.put({ id: BT_HPP_ID, kind: 'bthpp', list: BT.c9.hpPend.slice(-50) }).catch(() => {}); }
 /* a change that didn't go (or the DM refused: its fight had ended) goes again: K as before it (c12: a refused one goes with the next fight's start) */
+/* C146-10: a change that didn't go: the DM's changes the sheet took since it was made (not in its hs) still came after it */
+function btHpUn(c, m) { if (!Array.isArray(m.hs)) return {}; const h = new Set(m.hs); const un = ((c.fight && c.fight.hs) || []).filter((x) => !h.has(x)); return un.length ? { un } : {}; }
 function btHpBack(F, c, m) {
   const K = btHpK(F, c); if (m.abs || !K) { btHpKeep(F, c, null); return; }
   if (m.id && Array.isArray(K.back) && K.back.includes(m.id)) return;   // c15: put back once (a reload before the waiting list was written)
   const st = K.st ? { cur: K.st.cur - m.hd, temp: K.st.temp - m.ht } : m.st ? { cur: m.st.cur - m.hd, temp: m.st.temp - m.ht } : null;
   const L = btHpLed(F, c);
-  btHpKeep(F, c, Object.assign({ cur: K.cur - m.hd, temp: K.temp - m.ht, max: K.max }, st ? { st } : {}, { inc: L.inc.filter((x) => x !== m.id), back: m.id ? L.back.concat(m.id).slice(-40) : L.back }));
+  btHpKeep(F, c, Object.assign({ cur: K.cur - m.hd, temp: K.temp - m.ht, max: K.max }, st ? { st } : {}, btHpUn(c, m), { inc: L.inc.filter((x) => x !== m.id), back: m.id ? L.back.concat(m.id).slice(-40) : L.back }));
 }
 setInterval(() => { try { btHpWatch(); } catch (e) { /* the sheet is drawing */ } }, 1500);
 /* the DM's damage taken on the sheet (btHurtTake, pbredo.js) moves K with it (b4: the sheet's HP before it). 146: folded in from its wrap */
-function btHurtK(c, f, b4) {
-  try { if (b4) { const K = btHpK(f, c); if (K) { const af = btHpNow(c); if (af.cur !== b4.cur || af.temp !== b4.temp) { btHpKeep(f, c, Object.assign({}, K, { cur: K.cur + af.cur - b4.cur, temp: K.temp + af.temp - b4.temp })); btC9n('hurtK'); } } } } catch (e) { console.warn('pbattle: hp', e); }
+function btHurtK(c, f, b4, ids) {   // ids: the DM's changes taken now; K.un keeps those taken over a change of the player's that hasn't gone yet (C146-10)
+  try { if (b4) { const K = btHpK(f, c); if (K) { const af = btHpNow(c); const un = ids.length && (b4.cur !== K.cur || b4.temp !== K.temp); if (un || af.cur !== b4.cur || af.temp !== b4.temp) { btHpKeep(f, c, Object.assign({}, K, { cur: K.cur + af.cur - b4.cur, temp: K.temp + af.temp - b4.temp }, un ? { un: (K.un || []).concat(ids).slice(-30) } : {})); btC9n('hurtK'); } } } } catch (e) { console.warn('pbattle: hp', e); }
 }
 /* c10 (ChatGPT's c9 review, D7-13; Roi: the DM's app is authoritative): each fight message carries the HP the tracker has for this
    character (hpv), as of the damage in its hurt list. With nothing of the player's on its way (every HP message answered, no change unsent),
