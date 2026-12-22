@@ -1,8 +1,8 @@
 {
- "review": "v146 candidate 0fc8e472 (not released)",
+ "review": "v146 candidate 0d22cef6 (not released)",
  "version": 146,
- "page": "1430c00de3c5",
- "cache": "lk-player-146-1430c00de3c5",
+ "page": "6b53988a14a7",
+ "cache": "lk-player-146-6b53988a14a7",
  "files": {
   ".nojekyll": 0,
   "fonts/011db9a20a4d44ba.woff2": 6692,
@@ -43,7 +43,7 @@
   "icon-180.png": 7776,
   "icon-192.png": 7987,
   "icon-512.png": 12183,
-  "index.html": 5221706,
+  "index.html": 5221739,
   "manifest.webmanifest": 410,
   "sw.js": 3975
  }

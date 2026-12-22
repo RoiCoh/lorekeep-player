@@ -1,5 +1,5 @@
 <!doctype html><html data-lk-site="1"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Lorekeep"><meta name="mobile-web-app-capable" content="yes"></head><body>
-<title>Lorekeep Player 146 review 0fc8e472</title>
+<title>Lorekeep Player 146 review 0d22cef6</title>
 <link id="app-fonts" rel="stylesheet" href="fonts/app.css">
 <style id="app-css">/* Layout: one-screen tracker — command rail | library | initiative order | combatant detail & statblock. Stacks to one column on phones. */
 :root {
@@ -22172,17 +22172,21 @@ function btSkillsHTML(c, K) {
 CS_MORE_KEYS.push('wslots');
 csCleanStep((raw, c) => { if (Array.isArray(raw.wslots)) c.wslots = raw.wslots.filter((x) => typeof x === 'string' && x.length < 41).slice(0, 3); });
 const btWeaponAtks = (c) => c.attacks.filter((a) => pbWeaponItem(c, a));
-/* 146 (ST-096, Roi's hands-on 2026-12-22): the map lists only what is on Ready, so a weapon taken off Ready holds no slot (its row was hidden, and
-   the weapon behind it had no place). Your own picks first; without any: the weapon worn, then those on Ready, the rest (off Ready, put away) last */
+/* 146 (ST-096, Roi's hands-on 2026-12-22): the map lists only what is on Ready, so a weapon off Ready holds no slot, the one in your hand too
+   (its row was hidden, and the weapon behind it had no place). Your own picks first; without any: the weapon worn, then the others on Ready */
 function btSlotIds(c) {
-  const all = btWeaponAtks(c); const ids = new Set(all.map((a) => a.id)); const kept = (c.wslots || []).filter((id) => ids.has(id) && pbOnReady(c, 'attacks', id));
+  const all = btWeaponAtks(c).filter((a) => pbOnReady(c, 'attacks', a.id)); const ids = new Set(all.map((a) => a.id)); const kept = (c.wslots || []).filter((id) => ids.has(id));
   if (kept.length) return kept.slice(0, 3);
-  const rank = (a) => { const it = pbWeaponItem(c, a) || {}; return it.loc === 'eq' ? 0 : it.loc !== 'away' && pbOnReady(c, 'attacks', a.id) ? 1 : 2; };
+  const rank = (a) => { const loc = (pbWeaponItem(c, a) || {}).loc; return loc === 'eq' ? 0 : loc !== 'away' ? 1 : 2; };
   return all.map((a) => [rank(a), a.id]).sort((x, y) => x[0] - y[0]).slice(0, 3).map((x) => x[1]);
 }
 /* 145 (ST-033, the combat UI review P11, with S2-U6): before you pick one on the map, the weapon in your hand is the one the sheet has In hand
    (its item worn, loc 'eq'), not just the first slot: the sheet said "Stowed" for a Quarterstaff the map called "In hand" */
-const btHandId = (c) => { const sl = btSlotIds(c); const h = c.fight && c.fight.hand; if (sl.includes(h)) return h; const eq = sl.find((id) => { const a = (c.attacks || []).find((x) => x.id === id); const it = a && pbWeaponItem(c, a); return it && it.loc === 'eq'; }); return eq || sl[0] || ''; };
+const btHandId = (c) => {
+  const sl = btSlotIds(c); const h = c.fight && c.fight.hand; if (sl.includes(h)) return h;
+  const worn = btWeaponAtks(c).filter((a) => pbWeaponItem(c, a).loc === 'eq').map((a) => a.id);
+  return worn.find((id) => sl.includes(id)) || worn[0] || sl[0] || '';   // worn but off Ready: still the one in hand, no slot says so (ST-096)
+};
 /* an attack rolled (sheetplay.js atk-hit): a slotted weapon goes in your hand; the line the roll shows */
 function btHandHit(c, a) {
   if (PL_DM || !c || !c.fight || !a || !btF()) return ''; const sl = btSlotIds(c); if (!sl.includes(a.id)) return '';
