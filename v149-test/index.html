@@ -1,5 +1,5 @@
-<!doctype html><html data-lk-site="1"><head><meta name="robots" content="noindex"><script>/* test copy: its own storage, never the live player app's */(function(){var P='try149-';var F=IDBFactory.prototype,o=F.open,d=F.deleteDatabase;F.open=function(n,v){return v===undefined?o.call(this,P+n):o.call(this,P+n,v);};F.deleteDatabase=function(n){return d.call(this,P+n);};var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k);};S.setItem=function(k,v){return s.call(this,P+k,v);};S.removeItem=function(k){return r.call(this,P+k);};try{BroadcastChannel=(function(B){return function(n){return new B(P+n);};})(BroadcastChannel);}catch(e){}addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='lk-try';b.textContent='Lorekeep 149 test \u00b7 b6a3503d';b.dir='ltr';b.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;background:#0b6b5d;color:#fff;pointer-events:none;white-space:nowrap';document.body.appendChild(b);setTimeout(function(){b.remove();},6000);});})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="149 test"><meta name="mobile-web-app-capable" content="yes"></head><body>
-<title>Lorekeep 149 test b6a3503d</title>
+<!doctype html><html data-lk-site="1"><head><meta name="robots" content="noindex"><script>/* test copy: its own storage, never the live player app's */(function(){var P='try149-';var F=IDBFactory.prototype,o=F.open,d=F.deleteDatabase;F.open=function(n,v){return v===undefined?o.call(this,P+n):o.call(this,P+n,v);};F.deleteDatabase=function(n){return d.call(this,P+n);};var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k);};S.setItem=function(k,v){return s.call(this,P+k,v);};S.removeItem=function(k){return r.call(this,P+k);};try{BroadcastChannel=(function(B){return function(n){return new B(P+n);};})(BroadcastChannel);}catch(e){}addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='lk-try';b.textContent='Lorekeep 149 test \u00b7 c5d4237d';b.dir='ltr';b.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;background:#0b6b5d;color:#fff;pointer-events:none;white-space:nowrap';document.body.appendChild(b);setTimeout(function(){b.remove();},6000);});})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="149 test"><meta name="mobile-web-app-capable" content="yes"></head><body>
+<title>Lorekeep 149 test c5d4237d</title>
 <link id="app-fonts" rel="stylesheet" href="fonts/app.css">
 <style id="app-css">/* Layout: one-screen tracker — command rail | library | initiative order | combatant detail & statblock. Stacks to one column on phones. */
 :root {
@@ -9720,7 +9720,7 @@ Object.assign(SV_ACT, {
     const x = { id: recId(), name: n, std, u: d.u, n: d.n, conc: n === 'Concentrating' }; const old = x.conc ? csConc(PL.c) : null;
     const lost = !x.conc && std && CS_INCAP.includes(n) ? csConc(PL.c) : null;   // 144 (A05)
     if (old) svUndoable((c) => { c.conds = c.conds.filter((y) => y.id !== old.id); c.conds.push(x); }, () => ({ label: V$('Concentrating'), detail: SFI$('csConcEndedX', { x: cdName(old) }) }));
-    else if (lost) svUndoable((c) => { c.conds.push(x); csConcIncap(c); }, () => ({ label: V$(n), detail: SFI$('csConcEndedX', { x: cdName(lost) }) }));
+    else if (lost) svUndoable((c) => { c.conds.push(x); csConcIncap(c); }, () => ({ label: V$(n), detail: SFI$('f3cConcEndsX', { x: cdName(lost) }) }));
     else svChange((c) => { c.conds.push(x); });
   },
   'fx-forget': (el) => svChange((c) => { c.ownFx = c.ownFx.filter((x) => x !== el.dataset.v); }),
@@ -9739,7 +9739,7 @@ Object.assign(SV_ACT, {
     const old = conc ? csConc(PL.c) : null; const lost = !conc && std && CS_INCAP.includes(std) ? csConc(PL.c) : null;   // 144 (A05)
     PL.pop = null;
     if (old) svUndoable((c) => { c.conds = c.conds.filter((y) => y.id !== old.id); c.conds.push(x); }, () => ({ label: SFI$('csConcNowX', { x: cdName(x) }), detail: SFI$('csConcEndedX', { x: cdName(old) }) }));
-    else if (lost) svUndoable((c) => { c.conds.push(x); csConcIncap(c); }, () => ({ label: V$(std), detail: SFI$('csConcEndedX', { x: cdName(lost) }) }));
+    else if (lost) svUndoable((c) => { c.conds.push(x); csConcIncap(c); }, () => ({ label: V$(std), detail: SFI$('f3cConcEndsX', { x: cdName(lost) }) }));
     else svChange((c) => { c.conds.push(x); });
   },
   'cd-last': (el) => { PL.cdLast = { v: el.dataset.v || '', n: 0 }; plRender(); },   // FX9e: Lasts
@@ -26900,8 +26900,28 @@ function btHurtTake(c, f) {
 function btSaid(k, w, v) { if (!BT.said || BT.said.k !== k) BT.said = { k, conc: '', ds: '' }; BT.said[w] = v; BT.said.box = (syncBoxFor((btF() || {}).cid) || {}).box || ''; btIntSave(); }
 /* told to a link the DM has replaced since: told again */
 function btSaidBox(F) { const s = BT.said; const k = F.fid + ':' + PL.c.id; const b = (syncBoxFor(F.cid) || {}).box; if (!s || s.k !== k || !b || s.box === b) return; if (s.box) { (BT.concSent = BT.concSent || {})[k] = null; (BT.dsSent = BT.dsSent || {})[k] = null; } s.box = b; }
+/* 149 (Bix 85-03): a condition the DM gives that leaves you incapacitated (Stunned and its like) ends your concentration here as it does on the
+   DM's tracker: the phone kept the spell, and its areas and checks with it. When the DM's Undo takes it back and the tracker has the
+   concentration again, the same spell is back here. Neither goes to the DM (the tracker has it so already, and an answer would change its Undo).
+   L: the names the DM has on this character. Nothing while HP of ours is on its way: Unconscious may be older than our heal */
+function btDmIncap(c, L, k) {
+  const has = (n) => L.some((x) => lower(x) === lower(n)); const cd = CS_INCAP.find(has) || ''; const cc = csConc(c); const tr = has('Concentrating'); const I = BT.inc = BT.inc || {}; const w = I[c.id];
+  const quiet = (nm) => { if (k) { (BT.concSent = BT.concSent || {})[k] = nm; btSaid(k, 'conc', nm); } };
+  if (cd && !tr) {
+    if (w && w.on) return; I[c.id] = { on: 1, x: cc ? JSON.parse(JSON.stringify(cc)) : null }; if (k) btIntSave(); if (!cc) return;
+    c.conds = c.conds.filter((x) => !x.conc); sw2ConcDrop(cc.id); csDurSync(c); quiet(''); svSave(true); plRender();
+    plToast({ label: V$(cd), detail: S$('p8FromDm'), note: SFI$('f3cConcEndsX', { x: cdName(cc) }), bad: true }); return;
+  }
+  if (!w || !w.on || cd) return; delete I[c.id]; if (k) btIntSave(); if (cc && !tr && k && BT.concSent) BT.concSent[k] = null;   /* begun meanwhile: the tracker didn't take it, so it's told again */
+  if (!w.x || cc || !tr) return; c.conds = c.conds.concat(w.x); csDurSync(c); quiet(cdName(w.x)); svSave(true); plRender(); plToast({ label: SFI$('csConcNowX', { x: cdName(w.x) }), detail: S$('p8FromDm') });
+}
+function btDmIncapLook() {
+  const c = PL.c; if (PL_DM || !c || !c.conds || btPracticing()) return; const F = btF(); const me = F && F.on && F.order.find((o) => o.pc && F.you.includes(o.id));
+  if (me) { if (!BT.c9.hpPend.some((p) => btHpMine(p, F, c))) btDmIncap(c, me.conds || [], F.fid + ':' + c.id); return; }
+  if (F) return; const b = syncBoxFor(btCampOf(c)); if (b && !b.dead && b.fxs && btBoundId(btCampOf(c)) === c.id) btDmIncap(c, b.fxs.l || [], '');
+}
 function btConcWatch() {
-  if (PL_DM || !PL.c) return; const F = btF(); if (!F) return; btSaidBox(F); const cc = csConc(PL.c); const nm = cc ? cdName(cc) : '';
+  if (PL_DM || !PL.c) return; btDmIncapLook(); const F = btF(); if (!F) return; btSaidBox(F); const cc = csConc(PL.c); const nm = cc ? cdName(cc) : '';
   const k = F.fid + ':' + PL.c.id; BT.concSent = BT.concSent || {}; const was = BT.concSent[k];
   if (was === nm || (was === undefined && !nm)) { BT.concSent[k] = nm; return; }
   BT.concSent[k] = nm; btSend({ a: 'conc', name: nm }, true).then((ok) => { if (ok) btSaid(k, 'conc', nm); if (!ok && BT.concSent[k] === nm) BT.concSent[k] = was === undefined ? '' : was; }).catch(() => {});   /* pt-drop: one that didn't go (the connection) goes again at the next look, 1.5 s on */
@@ -27653,6 +27673,7 @@ function btIntLoad(c, f) {
      reload, or between two fights, still goes: the tracker kept "Concentrating" and asked for its saves */
   if (r.said) { const k = f.fid + ':' + c.id; BT.concSent = BT.concSent || {}; BT.dsSent = BT.dsSent || {}; if (!(k in BT.concSent) && r.said.conc && (r.fid === f.fid || !csConc(c))) BT.concSent[k] = r.said.conc; if (!(k in BT.dsSent) && r.said.ds && r.fid === f.fid) BT.dsSent[k] = r.said.ds; if (!BT.said || BT.said.k !== k) BT.said = { k, conc: r.said.conc || '', ds: r.fid === f.fid ? r.said.ds || '' : '', box: r.said.box || '' }; }
   if (r.fid !== f.fid) return;
+  if (r.inc && !(BT.inc || {})[c.id]) (BT.inc = BT.inc || {})[c.id] = r.inc;   /* 149: the spell the DM's Stunned ended (btDmIncap) */
   const tk = f.round + ':' + f.active; const now = Date.now(); if ((BT.logFid !== f.fid || !(BT.log || []).length) && Array.isArray(r.log) && r.log.length) { BT.logFid = f.fid; BT.log = r.log.slice(0, 30); }   /* 148 (fight review 22): the Rolls list is the fight's, also after a reload */
   BT.pend = (r.pend || []).filter((p) => p && p.id && now - (p.at || 0) < 600000);
   BT.saveDone = Object.assign({}, r.saveDone || {}, BT.saveDone || {});
@@ -27668,7 +27689,7 @@ function btIntLoad(c, f) {
 function btIntSave() {
   if (PL_DM || !PL.store || !PL.c || btPracticing()) return; const F = btF(); if (!F || !F.on) return;
   const tk = F.round + ':' + F.active;
-  const rec = { id: s4bIntId(F.cid, PL.c.id), kind: 'btint', cid: F.cid, ch: PL.c.id, fid: F.fid, tk, pend: BT.pend.slice(-20), saveDone: BT.saveDone || {}, after: BT.after || null, afterQ: BT.afterQ || [], log: BT.logFid === F.fid && BT.log ? BT.log.slice(0, 30) : [], undo: BT.undo || null, moved: BT.moved || {}, said: BT.said && BT.said.k === F.fid + ':' + PL.c.id ? { conc: BT.said.conc || '', ds: BT.said.ds || '', box: BT.said.box || '' } : null };
+  const rec = { id: s4bIntId(F.cid, PL.c.id), kind: 'btint', cid: F.cid, ch: PL.c.id, fid: F.fid, tk, pend: BT.pend.slice(-20), saveDone: BT.saveDone || {}, after: BT.after || null, afterQ: BT.afterQ || [], log: BT.logFid === F.fid && BT.log ? BT.log.slice(0, 30) : [], undo: BT.undo || null, moved: BT.moved || {}, said: BT.said && BT.said.k === F.fid + ':' + PL.c.id ? { conc: BT.said.conc || '', ds: BT.said.ds || '', box: BT.said.box || '' } : null, inc: (BT.inc || {})[PL.c.id] || null };
   const sig = JSON.stringify(rec); if (sig === S4B.sig) return; S4B.sig = sig; S4B.loaded[F.fid + ':' + PL.c.id] = 1;
   PL.store.put(rec).catch(() => {});
 }
