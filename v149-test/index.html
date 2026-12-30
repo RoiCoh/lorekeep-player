@@ -1,5 +1,5 @@
-<!doctype html><html data-lk-site="1"><head><meta name="robots" content="noindex"><script>/* test copy: its own storage, never the live player app's */(function(){var P='try149-';var F=IDBFactory.prototype,o=F.open,d=F.deleteDatabase;F.open=function(n,v){return v===undefined?o.call(this,P+n):o.call(this,P+n,v);};F.deleteDatabase=function(n){return d.call(this,P+n);};var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k);};S.setItem=function(k,v){return s.call(this,P+k,v);};S.removeItem=function(k){return r.call(this,P+k);};try{BroadcastChannel=(function(B){return function(n){return new B(P+n);};})(BroadcastChannel);}catch(e){}addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='lk-try';b.textContent='Lorekeep 149 test \u00b7 13fa3e51';b.dir='ltr';b.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;background:#0b6b5d;color:#fff;pointer-events:none;white-space:nowrap';document.body.appendChild(b);setTimeout(function(){b.remove();},6000);});})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="149 test"><meta name="mobile-web-app-capable" content="yes"></head><body>
-<title>Lorekeep 149 test 13fa3e51</title>
+<!doctype html><html data-lk-site="1"><head><meta name="robots" content="noindex"><script>/* test copy: its own storage, never the live player app's */(function(){var P='try149-';var F=IDBFactory.prototype,o=F.open,d=F.deleteDatabase;F.open=function(n,v){return v===undefined?o.call(this,P+n):o.call(this,P+n,v);};F.deleteDatabase=function(n){return d.call(this,P+n);};var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k);};S.setItem=function(k,v){return s.call(this,P+k,v);};S.removeItem=function(k){return r.call(this,P+k);};try{BroadcastChannel=(function(B){return function(n){return new B(P+n);};})(BroadcastChannel);}catch(e){}addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='lk-try';b.textContent='Lorekeep 149 test \u00b7 222ab2e8';b.dir='ltr';b.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;background:#0b6b5d;color:#fff;pointer-events:none;white-space:nowrap';document.body.appendChild(b);setTimeout(function(){b.remove();},6000);});})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="149 test"><meta name="mobile-web-app-capable" content="yes"></head><body>
+<title>Lorekeep 149 test 222ab2e8</title>
 <link id="app-fonts" rel="stylesheet" href="fonts/app.css">
 <style id="app-css">/* Layout: one-screen tracker — command rail | library | initiative order | combatant detail & statblock. Stacks to one column on phones. */
 :root {
@@ -8803,7 +8803,7 @@ function csCleanMore(raw, c, flag, found) {
     const name = str(x.name, 60).trim(); if (!name) return null;
     const u = CS_CDU.includes(x.u) ? x.u : 'none'; if (x.u && u !== x.u) badDur.push(name);
     const cd = { id: id(x), name, std: CS_FX_STD.includes(name), u, n: u === 'rnd' || u === 'min' ? csClamp(x.n, 1, 9999999, 1) : 0, conc: !!x.conc };
-    if (x.sp) { cd.sp = str(x.sp, 60); cd.at = csClamp(x.at, 0, 9, 0); }   // P1 A5: a spell that lasts
+    if (x.sp) { cd.sp = str(x.sp, 60); cd.at = csClamp(x.at, 0, 9, 0); if (x.mk) cd.mk = str(x.mk, 200); }   // P1 A5: a spell that lasts
     Object.assign(cd, csCleanCondMech(x));   // CM1: a feature's or a potion's chip, the rounds it started with, what it does
     if (cd.conc && ++conc > 1) cd.conc = false;
     return cd;
@@ -9346,7 +9346,7 @@ function svRoll(label, bonus, kind, extra, o = {}) {
   const fx = csRollFx(c, kind, o.abil);
   for (const f of SV_ROLL_FX) { try { f(fx, kind, o); } catch (e) { console.error(e); } }   // pbattle: the map's reasons
   /* rules24.js: the 2024 rules on an Initiative roll (Incapacitated and Surprised: disadvantage; Invisible: advantage) */
-  if (o.init) { const f24 = r24IniFx((c.conds || []).filter((x) => x.std).map((x) => x.name)); fx.adv.push(...f24.adv.map((n) => V$(n))); fx.dis.push(...f24.dis.map((n) => V$(n))); }
+  if (o.init) { const f24 = r24IniFx(csCondsNow(c)); fx.adv.push(...f24.adv.map((n) => V$(n))); fx.dis.push(...f24.dis.map((n) => V$(n))); }
   if (PL.dice.mode !== 'normal') { PL.dice.mode = 'normal'; plRender(); }
   if (fx.fail) { plToast({ label, detail: S$('f3cAutoFail'), note: fx.fail, bad: true }); return null; }
   const adv = tray === 'adv' || fx.adv.length > 0 || !!o.adv; let dis = tray === 'dis' || fx.dis.length > 0;
@@ -14125,12 +14125,15 @@ function fxeRolls(F, s, mod, at) {
 /* ---------------- FX3 (version 55, §4.29 5 and 7): conditions on rolls, Sneak Attack, On your turn from features and spells ---------------- */
 /* what a condition does to a d20 roll (2014 rules): kind attack / check / save; a save names its ability */
 /* the conditions that change this roll: { adv: [names], dis: [names], fail: 'names' } (names in the interface language) */
+/* 149: the standing conditions that count now: the player's own, and what the DM put on them (it was only a chip here: a Prone or Poisoned character
+   rolled a plain d20, and Sneak Attack came with it), as the speed (r7Still) and exhaustion (csExhNow) do */
+const csCondsNow = (c) => [...new Set(((c && c.conds) || []).filter((x) => x.std).map((x) => x.name).concat(CS_OWN || PL_DM ? [] : p8DmHas(c).l))];
 function csRollFx(c, kind, abil) {
   const out = { adv: [], dis: [], fail: [] };
-  for (const x of (c && c.conds) || []) {
-    const fx = x.std && COND_FX[x.name]; if (!fx) continue;
+  for (const n of csCondsNow(c)) {
+    const fx = COND_FX[n]; if (!fx) continue;
     const v = kind === 'save' ? (fx.save || {})[abil] : fx[kind];
-    if (v) out[v].push(V$(x.name));
+    if (v) out[v].push(V$(n));
   }
   out.adv.push(...r147RollAdv(c, kind, abil));   // 147: a race's advantage on whole saves (Dual Mind)
   out.adv.push(...csChipAdv(c, kind, abil));   // CM1: what a chip gives (Raging: Strength checks and saves)
@@ -14217,6 +14220,16 @@ const CT_RX = {
   more: /increases? by|roll an additional/gi,   // two of these in a line (Arcane Hand: 2d8 for one hand, 2d6 for the other) is not one plain step
   higher: /(?:increases? by|roll an additional) (\d+d\d+)\s+for (each|every two) (?:slot )?levels? (?:above (?:the )?(\d+)|of higher spell slot (\d+))/i
 };
+/* 149 (Bix 94-rest-01): the save a spell asks for. Not one it only helps or hinders ("makes all Wisdom saving throws with advantage", "proficiency in Strength and Constitution
+   saving throws", "other than Constitution"), nor one against a number of its own ("a DC 15 Constitution saving throw", the caster's): Heroes' Feast had its guests save against it */
+function ctSaveOf(t) {
+  const re = new RegExp(CT_RX.save.source, 'gi'); let m;
+  while ((m = re.exec(t))) {
+    const b = t.slice(Math.max(0, m.index - 60), m.index);
+    if (!/(?:\bproficien\w+ (?:in|with)|\b(?:bonus|penalty) to)\b[^.]{0,40}$|\b(?:other than|except(?: for)?) $|\bDC \d+ $|\ballows \w+ to make an? $/i.test(b) && !/^s (?:with|at) (?:dis)?advantage\b/i.test(t.slice(m.index + m[0].length))) return m;
+  }
+  return null;
+}
 const ctDie = (expr) => (/^\d+d\d+/.exec(String(expr)) || [''])[0];
 /* the one plain step a spell's Higher levels line gives: { d: '1d6', every: 1 or 2, above: the level it counts from, heal }, or null */
 function ctHigherStep(hl) { return upStep(hl); } // CP1: the engine is shared with Lorekeep (upcast.js)
@@ -14299,7 +14312,7 @@ function ctCountUp(out, s, t, at) {
 function ctSpellRolls(s, mod, lvl, at) {
   const t = String(s.text || ''); const F = fxeOf(s);   /* 147 (RC-332): a homebrew spell rolls what its editor says (fxlist.js) */
   const out = F ? fxeRolls(F, s, mod, at || 0) : { atk: CT_RX.atk.test(t), save: '', dmg: ctDmgOf(t, mod), heal: null };
-  const sv = F ? null : CT_RX.save.exec(t) || /\b(?:make|succeed on|makes) a saving throw of (strength|dexterity|constitution|intelligence|wisdom|charisma)\b/i.exec(t); if (sv) out.save = lower(sv[1]).slice(0, 3);
+  const sv = F ? null : ctSaveOf(t) || /\b(?:make|succeed on|makes) a saving throw of (strength|dexterity|constitution|intelligence|wisdom|charisma)\b/i.exec(t); if (sv) out.save = lower(sv[1]).slice(0, 3);
   const rl = F ? null : ctRlClean(s.rl); if (rl) { if (rl.at) out.atk = true; if (rl.sv) out.save = rl.sv; if (rl.dm) out.dmg = { expr: ctDiceTidy(rl.dm.replace(/([+-])/, ' $1 ')), type: rl.dt || (out.dmg ? out.dmg.type : '') }; else if (rl.dt && out.dmg && !out.dmg.parts) { out.dmg.type = rl.dt; delete out.dmg.or; } }   /* 146 (RC-300): the editor's fields come before the text */
   if (!F && !s.lv) ctCantripUp(out, t, s.hl, mod, lvl);
   if (out.dmg && !s.lv) {
@@ -14834,7 +14847,7 @@ function csInitInfo(c, K) {
   const parts = [`${term('dex')} ${csSign(K.mod.dex)}`]; const m = csInt(c.initMisc);
   if (m) parts.push(`${(c.feats || []).some((f) => /^alert$/i.test(f.name)) ? 'Alert' : S$('p1InitOther')} ${csSign(m)}`);
   const f = csRollFx(c, 'check', 'dex'); const adv = [...f.adv]; const dis = [...f.dis]; if (csExhDis(c, 'check')) dis.push(SF$('p1ExhLv', { n: K.exN }));
-  if (r24Char(c) === '2024') { const f24 = r24IniFx((c.conds || []).filter((x) => x.std).map((x) => x.name)); adv.push(...f24.adv.map((n) => V$(n))); dis.push(...f24.dis.map((n) => V$(n))); if (K.exN) parts.push(SF$('r24ExhNote', { n: K.exN, x: '−' + (2 * K.exN) })); }   // rules24.js
+  if (r24Char(c) === '2024') { const f24 = r24IniFx(csCondsNow(c)); adv.push(...f24.adv.map((n) => V$(n))); dis.push(...f24.dis.map((n) => V$(n))); if (K.exN) parts.push(SF$('r24ExhNote', { n: K.exN, x: '−' + (2 * K.exN) })); }   // rules24.js
   if (cmFeatNames(c).has('feral instinct')) adv.push('Feral Instinct');   // CM1
   if ((c.feats || []).some((f) => /^alert$/i.test(String(f.name || '').trim()))) parts.push(`Alert ${csSign(r24Char(c) === '2024' ? K.prof : 5)}`);   // rules fix S5: Alert counted in csCalc
   if (K.pass.half.dex && r24Char(c) !== '2024') parts.push(`${K.pass.halfWhy} ${csSign(K.pass.half.dex)}`);
@@ -16597,7 +16610,7 @@ function csBrutal(c, a, at) {
 /* Danger Sense: advantage on Dexterity saves against effects you can see, unless blinded, deafened or incapacitated (a choice when rolling) */
 function csSitPassive(c, a) {
   const race = r147Sit(c, a); if (a !== 'dex' || !cmFeatNames(c).has('danger sense')) return race;   // 147: Gnome Cunning, Magic Resistance
-  if ((c.conds || []).some((x) => x.std && ['Blinded', 'Deafened', 'Incapacitated'].includes(x.name))) return race;
+  if (csCondsNow(c).some((n) => ['Blinded', 'Deafened', 'Incapacitated'].includes(n))) return race;
   return [...race, { id: 'cm1ds', type: 'Danger Sense', adv: true, ab: 'dex', src: 'Danger Sense', virt: true, label: S$('cm1DangerSense') }];
 }
 /* Lay on Hands: a pool spent by the point; heal (yourself or someone), or 5 points to cure a disease or neutralize a poison */
@@ -26795,10 +26808,10 @@ function btFireRun(el) {
     const told = { tgt: A2.placed ? '' : A2.many ? A2.many.map((x) => x.n).join(', ') : el.btTgt || '', tt: A2.placed || A2.many ? '' : BT.tgtId, ar: A2.placed ? 1 : 0, q: A2.placed || R.atk || R.save ? 1 : 0 };   // 148: what the DM is told with the cast (btCastTell)
     if (A2.again) {   // the review (1): used again: no slot, the timer runs on, the pip its text names
       svChange((c) => { csTurnMark(c, A2.again, s.name || ''); });
-      if (btIsMark(s)) { PL.btMark = { sp: s.id, tgt: el.btTgt || '' }; plToast({ label: SFI$('pbrMarkMoved', { x: s.name || '' }), detail: el.btTgt || '' }); return; }
+      if (btIsMark(s)) { btMarkSet(s, el.btTgt); plToast({ label: SFI$('pbrMarkMoved', { x: s.name || '' }), detail: el.btTgt || '' }); return; }
     } else if (s.lv && !A2.nocast) SV_ACT['sp-cast']({ dataset: { v: s.id, k: A2.slot || 'free' }, sw2ok: 1, oth: btCastOth(s, A2), told, p4ok: A2.cmp ? 1 : 0, p4use: (A2.cmp || {}).p4use || '' });
     sw2RayCount(A2, s, R);   // sw2 (R7): Scorching Ray's rays, one attack each
-    if (btIsMark(s) && !A2.again) { PL.btMark = { sp: s.id, tgt: el.btTgt || '' }; plToast({ label: SFI$('pbrMarkOn', { x: s.name || '' }), detail: el.btTgt ? SF$('pbrMarkOnX', { x: el.btTgt }) : S$('pbrMarkTip') }); return; }   // (11): no damage at the cast
+    if (btIsMark(s) && !A2.again) { btMarkSet(s, el.btTgt); plToast({ label: SFI$('pbrMarkOn', { x: s.name || '' }), detail: el.btTgt ? SF$('pbrMarkOnX', { x: el.btTgt }) : S$('pbrMarkTip') }); return; }   // (11): no damage at the cast
     if (R.atk && KS.sa) btHitPrep(el);
     if (R.atk && KS.sa) SV_ACT['roll-satk']({ dataset: s.lv || A2.again ? { v: s.id } : { v: s.id, mk: s.id } });
     else if (A2.again) { /* marked above */ }
@@ -27166,10 +27179,11 @@ const btSpKey = (s) => `${(s && s.name) || ''} ${(s && s.ref && s.ref.id) || ''}
 const BT_EACH = /\bat the (?:end|start) of each of (?:(?:its|their|the [^.,]{1,40}?)['’]?s? )turns?\b/i;
 function btSpRolls(s, mod, lvl, at) {
   const R = ctSpellRolls(s, mod, lvl, at); if (!s || fxeOf(s) || (s.rl && (s.rl.sv || s.rl.dm))) return R;
-  const S = String(s.text || '').split(/(?<=[.!?])\s+/); const sv = S.find((x) => /\bsaving throw\b/i.test(x)) || ''; const ds = R.dmg ? S.find((x) => x.includes(ctDie(R.dmg.expr))) || '' : '';
+  const S = String(s.text || '').split(/(?<=[.!?])\s+/); const sv = S.find((x) => /\bsaving throw\b/i.test(x) && ctSaveOf(x)) || S.find((x) => /\bsaving throw\b/i.test(x)) || ''; const ds = R.dmg ? S.find((x) => x.includes(ctDie(R.dmg.expr))) || '' : '';
   if (/\bearthquake\b/i.test(btSpKey(s))) { if (/\bdexterity saving throw\b/i.test(s.text || '')) R.save = 'dex'; if (R.dmg) R.dmg.later = true; return R; }
   if (R.dmg && R.save && BT_EACH.test(ds) && /\bsaving throw\b/i.test(ds)) R.dmg.later = true;
   if (R.save && !R.atk && (/\bany creature (?:who|that) targets\b|\bthe attacker must\b|^as an action, an? \w+ (?:creature|target) makes\b/i.test(sv.trim()) || (!R.dmg && BT_EACH.test(sv) && /\b(?:stunned|affected) (?:target|creature)\b/i.test(sv)))) R.save = '';
+  if (R.save && !R.atk && ((/^at the (?:end|start) of each of\b/i.test(sv.trim()) && BT_EACH.test(sv) && !btAreaOf(s)) || /\btries to cast a spell\b|\b(?:take a|use your) reaction to force\b/i.test(sv))) R.save = '';   // Searing Smite, Power Word Pain, Fount of Moonlight: nobody saves at the cast
   if (R.dmg && R.save && !R.atk && S.indexOf(ds) < S.indexOf(sv) && /\btakes? (?:\d+ \()?\d+d\d+\)? \w+ damage when you cast (?:the|this) spell\b/i.test(ds)) R.dmg.full = true;   // Heat Metal: its save is only for letting go
   if (R.dmg && R.save && !R.atk && ds === sv && /\btakes? (?:\d+ \()?\d+d\d+\)? \w+ damage,? and must (?:make|succeed)\b/i.test(ds)) R.dmg.full = true;
   return R;
@@ -27220,11 +27234,13 @@ function btTeleReach(F, t, ft) {
   }
   return { cells: out, left: n, max: n, k, from: R0, tele: true };
 }
+/* 149 (Bix 95-04): whom it marks is kept on its concentration (mk), with the sheet: a page closed and opened again had forgotten it, and the die went on everyone */
+function btMarkSet(s, tgt) { svChange((c) => { const x = c.conds.find((y) => y.sp === s.id && y.conc); if (!x) return; if (tgt) x.mk = tgt; else delete x.mk; }); }
 /* (11) Hex / Hunter's Mark: 1d6 more on a hit (2d6 on a critical) while you concentrate on it; on the map, only on the creature it marks */
 function btMarkDie(c, crit) {
   const cc = c && typeof csConc === 'function' ? csConc(c) : null; if (!cc) return null; const s = cc.sp ? (c.spells || []).find((x) => x.id === cc.sp) : null;
   if (!(s ? btIsMark(s) : btIsMark({ name: cdName(cc) }))) return null;
-  const m = PL.btMark; if (m && m.tgt && BT.lastTgt && m.tgt !== BT.lastTgt) return null;
+  if (cc.mk && BT.lastTgt && cc.mk !== BT.lastTgt) return null;
   return { n: crit ? 2 : 1, hex: /\bhex\b|קללת מכשפה/i.test((s && s.name) || cdName(cc)), note: SF$('pbrMarkNote', { x: (s && s.name) || cdName(cc), n: crit ? 2 : 1 }) };
 }
 
