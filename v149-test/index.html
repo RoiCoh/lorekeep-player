@@ -1,5 +1,5 @@
-<!doctype html><html data-lk-site="1"><head><meta name="robots" content="noindex"><script>/* test copy: its own storage, never the live player app's */(function(){var P='try149-';var F=IDBFactory.prototype,o=F.open,d=F.deleteDatabase;F.open=function(n,v){return v===undefined?o.call(this,P+n):o.call(this,P+n,v);};F.deleteDatabase=function(n){return d.call(this,P+n);};var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k);};S.setItem=function(k,v){return s.call(this,P+k,v);};S.removeItem=function(k){return r.call(this,P+k);};try{BroadcastChannel=(function(B){return function(n){return new B(P+n);};})(BroadcastChannel);}catch(e){}addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='lk-try';b.textContent='Lorekeep 149 test \u00b7 b34e283e';b.dir='ltr';b.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;background:#0b6b5d;color:#fff;pointer-events:none;white-space:nowrap';document.body.appendChild(b);setTimeout(function(){b.remove();},6000);});})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="149 test"><meta name="mobile-web-app-capable" content="yes"></head><body>
-<title>Lorekeep 149 test b34e283e</title>
+<!doctype html><html data-lk-site="1"><head><meta name="robots" content="noindex"><script>/* test copy: its own storage, never the live player app's */(function(){var P='try149-';var F=IDBFactory.prototype,o=F.open,d=F.deleteDatabase;F.open=function(n,v){return v===undefined?o.call(this,P+n):o.call(this,P+n,v);};F.deleteDatabase=function(n){return d.call(this,P+n);};var S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k);};S.setItem=function(k,v){return s.call(this,P+k,v);};S.removeItem=function(k){return r.call(this,P+k);};try{BroadcastChannel=(function(B){return function(n){return new B(P+n);};})(BroadcastChannel);}catch(e){}addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='lk-try';b.textContent='Lorekeep 149 test \u00b7 16267783';b.dir='ltr';b.style.cssText='position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;background:#0b6b5d;color:#fff;pointer-events:none;white-space:nowrap';document.body.appendChild(b);setTimeout(function(){b.remove();},6000);});})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>try{var c=JSON.parse(localStorage.getItem('lk.i18n')||'null');if(c&&c.v===1){document.documentElement.lang=c.lang==='en'?'en':String(c.locale||c.lang).split('-')[0];if(c.dir==='rtl')document.documentElement.dir='rtl';}}catch(e){}</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1D1B18"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="149 test"><meta name="mobile-web-app-capable" content="yes"></head><body>
+<title>Lorekeep 149 test 16267783</title>
 <link id="app-fonts" rel="stylesheet" href="fonts/app.css">
 <style id="app-css">/* Layout: one-screen tracker — command rail | library | initiative order | combatant detail & statblock. Stacks to one column on phones. */
 :root {
@@ -16359,9 +16359,9 @@ function csDurStart(c, d, from) {
   return { x, ended };
 }
 /* time passes: every chip that counts loses the rounds, and the ones whose time is up end (the rounds of a fight, Next round, a rest) */
-function csDurTick(c, rounds) {
+function csDurTick(c, rounds, only) {   // only: the chips it counts (all without it)
   const ended = [];
-  c.conds = c.conds.filter((x) => { if (x.u !== 'rnd' && x.u !== 'min') return true; x.n = csInt(x.n) - rounds; if (x.n <= 0) { ended.push(cdName(x)); return false; } return true; });
+  c.conds = c.conds.filter((x) => { if ((x.u !== 'rnd' && x.u !== 'min') || (only && !only(x))) return true; x.n = csInt(x.n) - rounds; if (x.n <= 0) { ended.push(cdName(x)); return false; } return true; });
   csDurSync(c); return ended;
 }
 /* what a chip does while it lasts: its own fx, and a status's by its name (Raging) */
@@ -20739,7 +20739,7 @@ function plDtAskHTML() {
   return `<button class="scrim clear" data-a="close" aria-label="${SH$('csClose')}"></button><div class="pop pb-dtask" role="menu" aria-labelledby="pb-dta-t" style="left:${A.l}px;top:${A.t}px"><div class="casth" id="pb-dta-t" dir="auto">${esc(SFI$('pbDtWhich', { x: A.n }))}</div><div class="pb-dtg">${A.types.map((t) => pbDtChip(t, 'pb-dtgo', ' role="menuitem"', 'big')).join('')}</div></div>`;
 }
 function pbDtAsk(el, n, types, go) {
-  const r = el.getBoundingClientRect(); PL.pbDtAsk = { n, types, go, l: 0, t: 0 }; PL.pop = 'pbdtask'; plRender(); plAnchorPop('.pop.pb-dtask', r, PL.pbDtAsk);
+  const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: innerWidth / 2, right: innerWidth / 2, top: innerHeight - 90, bottom: innerHeight - 90, width: 0, height: 0 };   /* 149 (Bix 94-B-08): the battle map's Roll damage calls this with no button of its own */ PL.pbDtAsk = { n, types, go, l: 0, t: 0 }; PL.pop = 'pbdtask'; plRender(); plAnchorPop('.pop.pb-dtask', r, PL.pbDtAsk);
   const f = document.querySelector('.pop.pb-dtask .pb-dtc'); if (f && !TOUCH.coarse) f.focus();
 }
 /* the roll's toast in the type's colour */
@@ -20759,7 +20759,7 @@ function pbTintToast(t) { const x = document.querySelector('#toasts .toast'); if
     pbDtAsk(el, a.name || '', T, (t) => { const was = a.dmg[0].type; a.dmg[0].type = t; try { svDamage(a, false); } finally { a.dmg[0].type = was; } pbTintToast(t); });
   };
 }
-Object.assign(SV_ACT, { 'pb-dtgo': (el) => { const A = PL.pbDtAsk; PL.pop = null; PL.pbDtAsk = null; plRender(); if (A && A.go) A.go(el.dataset.v); } });
+Object.assign(SV_ACT, { 'pb-dtgo': (el) => { const A = el.pbA = PL.pbDtAsk || el.pbA;   /* 149: with real dice, Done runs this again: the ask was gone and nothing was rolled */ PL.pop = null; PL.pbDtAsk = null; plRender(); if (A && A.go) A.go(el.dataset.v); } });
 SV_DEAD_OK.add('pb-dtgo');
 Object.assign(SV_IC, {
   pbSt_cond: '<path d="M12 3c3 4.5 5.5 7.5 5.5 11a5.5 5.5 0 01-11 0C6.5 10.5 9 7.5 12 3z"/>',
@@ -25766,7 +25766,7 @@ function btSyncTurn(c, f, was) {
   const k = f.fid + ':' + f.round + ':' + f.active; if (!BT.turnK && c.fight.tk) BT.turnK = c.fight.tk;   // 144 (ST-007): a reload knows the turn it was in
   if (btPcOn(f) && BT.turnK !== k) {   // the review (3b): your character's turn, not a creature of yours with its own roll
     BT.turnK = k; BT.undo = null; const F = c.fight; F.tk = k; F.round = Math.max(1, f.round); F.used = {}; F.move = 0; F.dash = false; F.sw = 0; delete F.myTk; /* 146 (B6e): your own last tick, for Clear mark */ delete F.dash2; delete F.sg; delete F.a2; delete F.na; delete F.snk; delete F.sp; PL.sneak = null;
-    const n = BT.mine[f.fid] = Math.max(BT.mine[f.fid] || 0, F.fid === f.fid ? csInt(F.tn) : 0) + 1; F.tn = n; F.fid = f.fid; /* 144 (ST-007): kept on the sheet */ const ended = n > 1 ? csDurTick(c, 1) : [];   // the chips count down from your second turn (as the sheet's New turn)
+    const n = BT.mine[f.fid] = Math.max(BT.mine[f.fid] || 0, F.fid === f.fid ? csInt(F.tn) : 0) + 1; F.tn = n; F.fid = f.fid; /* 144 (ST-007): kept on the sheet */ const ended = csDurTick(c, 1, n > 1 ? null : (y) => y.u === 'rnd' && csInt(y.n) <= 1);   /* 149 (Bix 94-A-05): on your first turn only what lasts one round ends (Shield cast before it) */   // the chips count down from your second turn (as the sheet's New turn)
     svSave(); BT.say = { t: [btRunningLine(c), ended.length ? SF$('csEndedList', { x: ended.join(', ') }) : ''].filter(Boolean).join(' · '), at: Date.now() };   // the redesign: no "You're up" toast; the line along the map's top says it, aglow a moment
   } else if (!btPcOn(f)) { if (BT.turnK !== k && c.fight && c.fight.snk) { delete c.fight.snk; PL.sneak = null; svSave(); } if (BT.turnK !== k && c.fight) { c.fight.tk = k; svSave(); } BT.turnK = k; }   // sw2 (R8): Sneak Attack is once per turn, anyone's turn (a reaction's attack too)
   if (!BT.fidSeen[f.fid + ':' + c.id]) { BT.fidSeen[f.fid + ':' + c.id] = 1;   // the first time this character meets this fight: the map opens
@@ -26563,10 +26563,11 @@ function btRangeOf(c, K, key) {
   if (plain && !foe1 && btNoOne(s)) return { key, k, id, n: s.name || S$('csUnnamedSpell'), rng: 0, long: 0, ranged: false, melee: 0, foe: false, heal: false, ally: true, area: btAreaOf(s), tele: btIsTele(s) ? Number((/(?:teleport|appear)[^.]{0,60}?(\d+)\s*(?:feet|foot)/i.exec(String(s.text || '')) || [])[1]) || rng || 30 : 0, s, R, KS };
   const mh = R.heal && !R.dmg && !R.save && /\b(?:choose|up to) (?:up to )?\w+ creatures\b/i.test(String(s.text || '')) ? btAreaOf(s) : null;   // 149 (Bix 94): Mass Cure Wounds heals the creatures you choose: picked, as Mass Healing Word; its circle was an area that hurts
   if (mh && rng) return { key, k, id, n: s.name || S$('csUnnamedSpell'), rng: rng + mh.ft, long: 0, ranged: false, melee: 0, foe: false, heal: true, ally: false, area: null, tele: 0, s, R, KS };
-  return { key, k, id, n: s.name || S$('csUnnamedSpell'), rng, long: 0, ranged: !!R.atk && !touch, melee: touch ? 5 : 0, foe: !R.heal && !ally, heal: !!R.heal, ally, area: btAreaOf(s), tele: btIsTele(s) ? Number((/(?:teleport|appear)[^.]{0,60}?(\d+)\s*(?:feet|foot)/i.exec(String(s.text || '')) || [])[1]) || rng || 30 : 0, s, R, KS };   // (9) Misty Step: Self, 30 feet in its text
+  const mel = !!R.atk && /\bmelee spell attack\b/i.test(String(s.text || ''));   // 149 (Bix 94-B-09): Arcane Sword, Spiritual Weapon: no disadvantage for a foe next to you
+  return { key, k, id, n: s.name || S$('csUnnamedSpell'), rng, long: 0, ranged: !!R.atk && !touch && !mel, melee: touch ? 5 : 0, foe: !R.heal && !ally, heal: !!R.heal, ally, area: btAreaOf(s), tele: btIsTele(s) ? Number((/(?:teleport|appear)[^.]{0,60}?(\d+)\s*(?:feet|foot)/i.exec(String(s.text || '')) || [])[1]) || rng || 30 : 0, s, R, KS };   // (9) Misty Step: Self, 30 feet in its text
 }
 /* b147cb: a spell that isn't cast on a creature (Animate Dead's bones, Conjure Animals, Mage Hand, Wall of Force): nobody to pick, just Cast */
-const BT_FOE1 = /power word|\bmaze\b|true strike|counterspell|dispel magic|telekinesis/i;
+const BT_FOE1 = /power word|irresistible dance|\bmaze\b|true strike|counterspell|dispel magic|telekinesis/i;
 const BT_NOONE = /^(?:detect |conjure |find familiar|summon |simulacrum|locate |create |demiplane|magnificent mansion|dancing lights|arcane lock|magic mouth|phantom steed|planar ally|clone|word of recall|transport via|speak with (?:dead|plants)|telepathic bond|pass without trace)/i;
 function btNoOne(s) {
   const n = String(s.name || '').trim(); if (BT_NOONE.test(n) || fxeRead(s.text, s.hl, s.rg).L.some((r) => r.k === 'cre')) return true; const t = String(s.text || ''); if (!t) return false;
@@ -26985,10 +26986,12 @@ Object.assign(PL_ACT, {
   'bt-area-x': () => { btReset(); BT.msg = ''; btBackToDrw(); plRender(); },
   'bt-areax': (el) => { const id = el.dataset.v; PL.pop = null; BT.info = null; BT.myAreas = (BT.myAreas || []).filter((x) => x.tp.id !== id); btSend({ a: 'areax', tp: { id } }).then((ok) => { if (ok) plToast({ label: S$('btAreaGone') }); plRender(); }); },
   'bt-sneak': () => { if (BT.after) { BT.after.snOn = !BT.after.snOn; plRender(); } },
-  'bt-after': () => { const x = BT.after; if (!x) return; PL.tkHold = Date.now(); /* the line goes and the dock slides down: the second tap of a double tap landed on Bonus and marked it used */ BT.dmgOf = Object.assign(x, { dat: Date.now() }); if (x.crit && x.a === 'atk-dmg') PL.critNext = true;   // sw2 (R2): a critical doubles the dice once (Sneak Attack's too); BT.dmgOf: the damage's target and name
+  'bt-after': (el) => { const x = BT.after; if (!x) return; PL.tkHold = Date.now(); /* the line goes and the dock slides down: the second tap of a double tap landed on Bonus and marked it used */ const arm = () => { BT.dmgOf = Object.assign(x, { dat: Date.now() }); if (x.crit && x.a === 'atk-dmg') PL.critNext = true; }; arm(); const at = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null; const by = (dataset) => (at ? { dataset, getBoundingClientRect: () => at } : { dataset });   // sw2 (R2): a critical doubles the dice once (Sneak Attack's too); BT.dmgOf: the damage's target and name
     if (x.a === 'atk-dmg' && x.sneak && x.snOn) { const a = svFind('attacks', x.v); if (a) { svDamage(a, false, x.sneak); if (!x.ended) { pbSneakUse(PL.c, true); } svSave(); } }
-    else if (x.a === 'atk-dmg') SV_ACT['atk-dmg']({ dataset: { v: x.v } }); else SV_ACT['sp-roll']({ dataset: { v: x.v, l: x.l, sp: x.sp, nocrit: x.nocrit ? '1' : '', crit: x.crit && !x.nocrit ? '1' : '' } });
-    if (BT.after === x) { BT.after = null; btAfterBack(); } plRender(); },   // 144 (ST-013): taken only once rolled: with real dice the roll stops the tap here, and Done runs it again with Roll damage still in hand
+    else if (x.a === 'atk-dmg') SV_ACT['atk-dmg'](by({ v: x.v })); else SV_ACT['sp-roll'](by({ v: x.v, l: x.l, sp: x.sp, nocrit: x.nocrit ? '1' : '', crit: x.crit && !x.nocrit ? '1' : '' }));
+    const took = () => { if (BT.after === x) { BT.after = null; btAfterBack(); } plRender(); };
+    if (PL.pop === 'pbdtask' && PL.pbDtAsk) { const A = PL.pbDtAsk; const go = A.go; PL.critNext = false; A.go = (t) => { arm(); go(t); took(); }; return; }   // 149 (Bix 94-B-08): the damage's type is asked first; closed without one, Roll damage is still there
+    took(); },   // 144 (ST-013): taken only once rolled: with real dice the roll stops the tap here, and Done runs it again with Roll damage still in hand
   'bt-pet-hit': (el) => btPetRoll(el, false),
   'bt-pet-dmg': (el) => btPetRoll(el, true),
   'bt-std': (el) => { PL.turnK = 'action'; SV_ACT['tk-std'](el); },
@@ -27140,7 +27143,7 @@ function btDur(s) {
 const btSpKey = (s) => `${(s && s.name) || ''} ${(s && s.ref && s.ref.id) || ''}`;
 /* 149 (Bix, job 94): what of a spell's rolls belongs to the cast, on the battle map. The sheet's card keeps them all; the map asked for each save and
    offered each damage as if it came at once. Not for a spell whose editor says its rolls (fxeOf, s.rl):
-   - a save only an attacker makes (Sanctuary, Holy Aura), or that only ends the spell on a later turn (Power Word Stun): none at the cast;
+   - a save only an attacker makes (Sanctuary, Holy Aura), or the target's own action later (Irresistible Dance), or that only ends the spell on a later turn (Power Word Stun): none at the cast;
    - damage of a later turn's own save (Weird, Phantasmal Killer in 2014), or of falling buildings (Earthquake, whose save is Dexterity, or prone): later;
    - damage that comes before the save and whatever it is (Feeblemind, Heat Metal): full */
 const BT_EACH = /\bat the (?:end|start) of each of (?:(?:its|their|the [^.,]{1,40}?)['’]?s? )turns?\b/i;
@@ -27149,7 +27152,7 @@ function btSpRolls(s, mod, lvl, at) {
   const S = String(s.text || '').split(/(?<=[.!?])\s+/); const sv = S.find((x) => /\bsaving throw\b/i.test(x)) || ''; const ds = R.dmg ? S.find((x) => x.includes(ctDie(R.dmg.expr))) || '' : '';
   if (/\bearthquake\b/i.test(btSpKey(s))) { if (/\bdexterity saving throw\b/i.test(s.text || '')) R.save = 'dex'; if (R.dmg) R.dmg.later = true; return R; }
   if (R.dmg && R.save && BT_EACH.test(ds) && /\bsaving throw\b/i.test(ds)) R.dmg.later = true;
-  if (R.save && !R.atk && (/\bany creature (?:who|that) targets\b|\bthe attacker must\b/i.test(sv) || (!R.dmg && BT_EACH.test(sv) && /\b(?:stunned|affected) (?:target|creature)\b/i.test(sv)))) R.save = '';
+  if (R.save && !R.atk && (/\bany creature (?:who|that) targets\b|\bthe attacker must\b|^as an action, an? \w+ (?:creature|target) makes\b/i.test(sv.trim()) || (!R.dmg && BT_EACH.test(sv) && /\b(?:stunned|affected) (?:target|creature)\b/i.test(sv)))) R.save = '';
   if (R.dmg && R.save && !R.atk && S.indexOf(ds) < S.indexOf(sv) && /\btakes? (?:\d+ \()?\d+d\d+\)? \w+ damage when you cast (?:the|this) spell\b/i.test(ds)) R.dmg.full = true;   // Heat Metal: its save is only for letting go
   if (R.dmg && R.save && !R.atk && ds === sv && /\btakes? (?:\d+ \()?\d+d\d+\)? \w+ damage,? and must (?:make|succeed)\b/i.test(ds)) R.dmg.full = true;
   return R;
